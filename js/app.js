@@ -4,6 +4,7 @@
   var P = null;
   var appEl, navEl, toastEl;
   var rTimer = null;
+  var pickDate = null; // какой день открыт в выборе тренировки
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
   function num(v) { return v === '' || v == null ? null : Number(v); }
@@ -52,9 +53,11 @@
     var hard = await DB.hardAfterDates();
     var defGym = L.defaultGymCount(P.mode);
     var gymCount = DB.weekGymCount(ws, defGym);
-    var plan = L.planWeek({ weekStart: ws, mode: P.mode, footballDays: P.football_days || [], hardAfterDates: hard, gymCount: gymCount });
+    var overrides = DB.dayPlansMap(ws, we);
+    var plan = L.planWeek({ weekStart: ws, mode: P.mode, footballDays: P.football_days || [], hardAfterDates: hard, gymCount: gymCount, overrides: overrides });
     var gymPlanN = plan.filter(function (d) { return d.kind === 'gym'; }).length;
     var fbPlanN = plan.filter(function (d) { return d.kind === 'football'; }).length;
+    var manualN = plan.filter(function (d) { return d.manual; }).length;
     var wks = await DB.workoutsInRange(ws, we);
     var byDate = {};
     wks.forEach(function (w) { if (!byDate[w.date]) byDate[w.date] = w; });
@@ -63,40 +66,51 @@
 
     var strip = plan.map(function (d) {
       var w = byDate[d.date];
-      var cls = 'ws' + (d.date === today ? ' today' : '') + (w ? ' done' : '') + (d.kind === 'football' ? ' fb' : '') + (d.kind === 'gym' ? ' gym' : '');
-      return '<button class="' + cls + '" data-act="jump" data-date="' + d.date + '"><span class="ws-d">' + d.dowName + '</span><span class="ws-n">' + L.parseISO(d.date).getDate() + '</span><i></i></button>';
+      var kcls = d.kind === 'football' ? ' fb' : d.kind === 'gym' ? ' gym' : d.kind === 'cardio' ? ' cardio' : d.kind === 'home' ? ' home' : '';
+      var cls = 'ws' + (d.date === today ? ' today' : '') + (w ? ' done' : '') + kcls + (d.manual ? ' man' : '') + (pickDate === d.date ? ' sel' : '');
+      return '<button class="' + cls + '" data-act="pickday" data-date="' + d.date + '"><span class="ws-d">' + d.dowName + '</span><span class="ws-n">' + L.parseISO(d.date).getDate() + '</span><i></i></button>';
     }).join('');
 
     var cards = plan.map(function (d) {
       var w = byDate[d.date];
       var tpl = d.kind === 'gym' ? L.gymTemplateByIndex(0) : null;
       var title = d.kind === 'gym' ? 'Зал · тренировка' : (d.kind === 'football' ? 'Футбол' : 'Отдых');
-      var kindCls = d.kind === 'gym' ? 'k-gym' : (d.kind === 'football' ? 'k-fb' : 'k-rest');
-      var kindTxt = d.kind === 'gym' ? 'Зал' : (d.kind === 'football' ? 'Футбол' : 'Отдых');
+      var kindCls = d.kind === 'gym' ? 'k-gym' : (d.kind === 'football' ? 'k-fb' : (d.kind === 'cardio' ? 'k-cardio' : (d.kind === 'home' ? 'k-home' : 'k-rest')));
+      var kindTxt = d.kind === 'gym' ? 'Зал' : (d.kind === 'football' ? 'Футбол' : (d.kind === 'cardio' ? 'Кардио' : (d.kind === 'home' ? 'Дом' : 'Отдых')));
       var actions = '';
+      var wTxt = w ? (w.status === 'planned' ? 'Продолжить' : 'Открыть') : '';
       if (w) {
-        actions = '<a class="btn btn-ghost" href="#/workout/' + w.id + '">' + (w.status === 'planned' ? 'Продолжить' : 'Открыть') + ': ' + esc(w.focus || w.type) + '</a>';
-      } else if (d.kind === 'football') {
-        actions = '<button class="btn btn-primary" data-act="start" data-type="football" data-date="' + d.date + '" data-tpl="FOOTBALL">Отметить футбол</button>';
+        actions = '<a class="btn btn-ghost" href="#/workout/' + w.id + '">' + wTxt + ': ' + esc(w.focus || w.type) + '</a>';
+      }
+      if (d.kind === 'football') {
+        actions += '<button class="btn ' + (w ? 'btn-ghost' : 'btn-primary') + '" data-act="start" data-type="football" data-date="' + d.date + '" data-tpl="FOOTBALL">' + (w ? 'Ещё футбол' : 'Отметить футбол') + '</button>';
       } else if (d.kind === 'gym') {
-        actions = '<button class="btn btn-primary" data-act="start" data-type="gym" data-date="' + d.date + '">Начать тренировку в зале</button>' +
-          '<button class="btn btn-ghost" data-act="start" data-type="home" data-date="' + d.date + '" data-tpl="HOME">Дом</button>';
-      } else {
-        actions = '<button class="btn btn-ghost" data-act="start" data-type="home" data-date="' + d.date + '" data-tpl="HOME">Дом-тренировка</button>' +
+        actions += '<button class="btn ' + (w ? 'btn-ghost' : 'btn-primary') + '" data-act="start" data-type="gym" data-date="' + d.date + '">Начать тренировку в зале</button>';
+      } else if (d.kind === 'cardio') {
+        actions += '<button class="btn ' + (w ? 'btn-ghost' : 'btn-primary') + '" data-act="start" data-type="cardio" data-date="' + d.date + '" data-tpl="CARDIO">Кардио</button>';
+      } else if (d.kind === 'home') {
+        actions += '<button class="btn ' + (w ? 'btn-ghost' : 'btn-primary') + '" data-act="start" data-type="home" data-date="' + d.date + '" data-tpl="HOME">Дом-тренировка</button>';
+      } else if (!w) {
+        actions += '<button class="btn btn-ghost" data-act="start" data-type="home" data-date="' + d.date + '" data-tpl="HOME">Дом-тренировка</button>' +
           '<button class="btn btn-ghost" data-act="start" data-type="cardio" data-date="' + d.date + '" data-tpl="CARDIO">Кардио</button>';
       }
       return '<section class="card day' + (d.date === today ? ' today' : '') + '" data-date="' + d.date + '">' +
-        '<div class="day-head"><div class="day-date">' + d.dowName + ' · ' + L.fmtDate(d.date) + (d.date === today ? ' <span class="tag">сегодня</span>' : '') + '</div><span class="kind ' + kindCls + '">' + kindTxt + '</span></div>' +
+        '<div class="day-head"><div class="day-date">' + d.dowName + ' · ' + L.fmtDate(d.date) + (d.date === today ? ' <span class="tag">сегодня</span>' : '') + '</div>' +
+        '<div class="day-right"><span class="kind ' + kindCls + '">' + kindTxt + '</span>' +
+        '<button class="mini" data-act="pickday" data-date="' + d.date + '">' + (d.manual ? 'Изменить' : 'Выбрать') + '</button></div></div>' +
         '<div class="day-title">' + esc(suggestTitle(d, w, tpl)) + '</div>' +
         (d.reason ? '<div class="muted small">' + esc(d.reason) + '</div>' : '') +
         '<div class="day-actions">' + actions + '</div>' +
         '</section>';
     }).join('');
 
+    var sheet = pickDate ? daySheet(plan) : '';
+
     return '<div class="wrap">' +
       '<header class="top"><div><div class="muted small">Привет, ' + esc(P.name || 'друг') + '</div><h1>Неделя ' + L.fmtDate(ws) + ' – ' + L.fmtDate(we) + '</h1></div>' +
       '<span class="badge">Режим ' + esc(P.mode) + '</span></header>' +
       '<div class="weekstrip">' + strip + '</div>' +
+      '<p class="hint-day">Нажмите на день недели — выберите, что в нём: футбол, тренажёрка, кардио или дом.' + (manualN ? ' Сейчас вручную задано дней: ' + manualN + '.' : '') + '</p>' +
       '<div class="card flex-plan">' +
       '<div class="flex-head"><b id="wk_gym_title">Зал на этой неделе: ' + gymCount + '</b><span class="muted small">' + (gymCount === defGym ? 'как в режиме ' + esc(P.mode) : 'режим ' + esc(P.mode) + ' → ' + defGym + ', стоит ' + gymCount) + '</span></div>' +
       '<div class="chips">' + [1, 2, 3, 4].map(function (n) { return '<button class="chip' + (n === gymCount ? ' on' : '') + '" data-act="weekgym" data-n="' + n + '">' + n + '</button>'; }).join('') +
@@ -105,12 +119,28 @@
       '<div class="card stat-line"><div><b>' + doneCount + '</b><span>сделано</span></div><div><b>' + plannedCount + '</b><span>в плане</span></div><div><b>' + (fbPlanN ? gymPlanN + '+' + fbPlanN : gymPlanN) + '</b><span>' + (fbPlanN ? 'зал + футбол' : 'зала в неделю') + '</span></div></div>' +
       '<div class="warn">При усилении боли или отёчности прекратите упражнение и обратитесь к врачу.</div>' +
       '<div class="daylist">' + cards + '</div>' +
+      sheet +
       '</div>';
+  }
+  function daySheet(plan) {
+    var d = plan.filter(function (x) { return x.date === pickDate; })[0];
+    var cur = d ? (d.manual ? d.kind : '') : '';
+    var name = d ? d.dowName + ' · ' + L.fmtDate(d.date) : '';
+    var opts = L.DAY_KINDS.map(function (k) {
+      return '<button class="dayopt' + (cur === k.kind ? ' on' : '') + '" data-act="setday" data-date="' + pickDate + '" data-kind="' + k.kind + '"><b>' + k.label + '</b><span>' + (k.template ? 'план и упражнения' : 'без тренировки') + '</span></button>';
+    }).join('');
+    return '<div class="sheet-back" data-act="closesheet"><div class="sheet">' +
+      '<div class="sheet-head"><b>Чем заняться ' + esc(name) + '?</b><button class="mini" data-act="closesheet">Закрыть</button></div>' +
+      '<div class="dayopts">' + opts + '</div>' +
+      '<button class="chip' + (cur === '' ? ' on' : '') + '" data-act="setday" data-date="' + pickDate + '" data-kind="auto">Как в плане (автоматически)</button>' +
+      '</div></div>';
   }
   function suggestTitle(d, w, tpl) {
     if (w) return w.focus || (w.type === 'football' ? 'Футбол' : w.type === 'gym' ? 'Зал' : w.type === 'home' ? 'Дом' : 'Кардио');
     if (d.kind === 'gym') return 'Зал · тренировка (10–12 упражнений)';
     if (d.kind === 'football') return 'Футбол · разминка и игра';
+    if (d.kind === 'cardio') return 'Кардио · ходьба, велосипед, эллипс';
+    if (d.kind === 'home') return 'Дом · резинки, кор, растяжка';
     return 'Отдых или лёгкая активность';
   }
 
@@ -383,6 +413,21 @@
         if (fb) fb.classList.toggle('hidden', t.dataset.mode !== 'A');
       }
       else if (act === 'chip' || act === 'schip') { t.classList.toggle('on'); }
+      else if (act === 'pickday') { pickDate = t.dataset.date; render(); }
+      else if (act === 'closesheet') {
+        if (t.classList.contains('sheet-back') && e.target !== t) return;
+        pickDate = null; render();
+      }
+      else if (act === 'setday') {
+        var dDay = t.dataset.date, dKind = t.dataset.kind;
+        if (dKind === 'auto') { await DB.clearDayPlan(dDay); toast(L.fmtDate(dDay) + ' — как в плане'); }
+        else {
+          await DB.setDayPlan(dDay, dKind);
+          var kLbl = (L.DAY_KINDS.filter(function (k) { return k.kind === dKind; })[0] || {}).label || dKind;
+          toast(L.fmtDate(dDay) + ' — ' + kLbl);
+        }
+        pickDate = null; render();
+      }
       else if (act === 'weekgym') {
         var wsG = L.weekStart(L.iso(new Date()));
         await DB.setWeekGyms(wsG, Number(t.dataset.n));

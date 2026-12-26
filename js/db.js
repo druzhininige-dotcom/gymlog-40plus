@@ -13,6 +13,7 @@
     "CREATE TABLE IF NOT EXISTS notes (id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER DEFAULT 1, date TEXT, workout_id INTEGER, text TEXT);",
     "CREATE TABLE IF NOT EXISTS nutrition (id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER DEFAULT 1, date TEXT, water_ml INTEGER, protein_g INTEGER, salt_level TEXT, wellbeing INTEGER, allergy_note TEXT, note TEXT);",
     "CREATE TABLE IF NOT EXISTS week_plans (week_start TEXT PRIMARY KEY, gym_count INTEGER, updated_at TEXT);",
+    "CREATE TABLE IF NOT EXISTS day_plans (date TEXT PRIMARY KEY, kind TEXT, updated_at TEXT);",
     "CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT);",
     "CREATE INDEX IF NOT EXISTS idx_sets_workout ON sets(workout_id);",
     "CREATE INDEX IF NOT EXISTS idx_workouts_date ON workouts(date);",
@@ -213,12 +214,28 @@
     return defaultCount;
   }
 
+  // ---------- ручная сетка дней: какой день что ----------
+  // day_plans: одна строка на дату, kind = football | gym | cardio | home | rest.
+  // Строки нет — день строится автоматически (planWeek).
+  function listDayPlans(from, to) { return all('SELECT date, kind FROM day_plans WHERE date >= ? AND date <= ? ORDER BY date', [from, to]); }
+  function dayPlansMap(from, to) {
+    var m = {};
+    listDayPlans(from, to).forEach(function (r) { m[r.date] = r.kind; });
+    return m;
+  }
+  async function setDayPlan(date, kind) {
+    await run('INSERT INTO day_plans (date, kind, updated_at) VALUES (?,?,?) ON CONFLICT(date) DO UPDATE SET kind=excluded.kind, updated_at=excluded.updated_at', [date, kind, nowIso()]);
+    await persist();
+  }
+  async function clearDayPlan(date) { await run('DELETE FROM day_plans WHERE date=?', [date]); await persist(); }
+
   // ---------- экспорт / импорт ----------
   function exportData() {
     var p = one('SELECT * FROM users ORDER BY id LIMIT 1') || {};
     var out = {
-      app: 'GymLog 40+', version: '1.1', exported_at: nowIso(),
+      app: 'GymLog 40+', version: '1.2', exported_at: nowIso(),
       week_plans: listWeekPlans(),
+      day_plans: listDayPlans('0000-01-01', '9999-12-31'),
       profile: {
         name: p.name || '', age: p.age || null, weight_kg: p.weight_kg || null, height_cm: p.height_cm || null, sex: p.sex || 'м',
         allergies: p.allergies || '', restrictions: p.restrictions || '', mode: p.mode || 'A',
@@ -228,8 +245,7 @@
       workouts: [],
       symptoms: all("SELECT date, workout_id, phase, knees, groin, back, swelling, swelling_time, allergy_note, note FROM symptoms ORDER BY date, id"),
       notes: all('SELECT date, workout_id, text FROM notes ORDER BY date, id'),
-      nutrition: all('SELECT date, water_ml, protein_g, salt_level, wellbeing, allergy_note, note FROM nutrition ORDER BY date, id'),
-      week_plans: listWeekPlans()
+      nutrition: all('SELECT date, water_ml, protein_g, salt_level, wellbeing, allergy_note, note FROM nutrition ORDER BY date, id')
     };
     var ws = all('SELECT * FROM workouts ORDER BY date, id');
     out.workouts = ws.map(function (w) {
@@ -240,7 +256,7 @@
   }
 
   async function wipe() {
-    ['sets', 'symptoms', 'notes', 'nutrition', 'week_plans', 'workouts', 'users'].forEach(function (t) { db.run('DELETE FROM ' + t); });
+    ['sets', 'symptoms', 'notes', 'nutrition', 'week_plans', 'day_plans', 'workouts', 'users'].forEach(function (t) { db.run('DELETE FROM ' + t); });
     await persist();
   }
 
@@ -283,6 +299,12 @@
       if (!wpr || !wpr.week_start) continue;
       db.run('INSERT INTO week_plans (week_start, gym_count, updated_at) VALUES (?,?,?)', [wpr.week_start, Math.max(1, Math.min(6, Math.round(Number(wpr.gym_count) || 2))), nowIso()]);
     }
+    var okKinds = ['football', 'gym', 'cardio', 'home', 'rest'];
+    for (var dp = 0; dp < (data.day_plans || []).length; dp++) {
+      var dpr = data.day_plans[dp];
+      if (!dpr || !dpr.date || okKinds.indexOf(dpr.kind) < 0) continue;
+      db.run('INSERT INTO day_plans (date, kind, updated_at) VALUES (?,?,?)', [dpr.date, dpr.kind, nowIso()]);
+    }
     await persist();
     return true;
   }
@@ -296,6 +318,7 @@
     saveSymptom: saveSymptom, listSymptoms: listSymptoms, symptomsOfWorkout: symptomsOfWorkout,
     addNote: addNote, listNotes: listNotes, saveNutrition: saveNutrition, listNutrition: listNutrition, deleteNutrition: deleteNutrition,
     listWeekPlans: listWeekPlans, setWeekGyms: setWeekGyms, weekGymCount: weekGymCount,
+    listDayPlans: listDayPlans, dayPlansMap: dayPlansMap, setDayPlan: setDayPlan, clearDayPlan: clearDayPlan,
     exportData: exportData, importData: importData, wipe: wipe,
     _raw: function (sql, params) { return all(sql, params); }
   };

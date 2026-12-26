@@ -59,8 +59,13 @@ textarea { resize: vertical; }
 .ws.gym i { background: var(--accent); }
 .ws.fb i { background: var(--fb); }
 .ws.done { background: #f0f6ff; border-color: #c9d9ff; }
-.ws.done i { background: var(--accent); }
+.ws.done i { box-shadow: 0 0 0 2px #fff; }
 .ws.today { border-color: var(--ink); }
+.ws.home i { background: #7c3aed; }
+.ws.cardio i { background: #d97706; }
+.ws.man { border-style: dashed; }
+.ws.sel { outline: 2px solid var(--accent); outline-offset: 1px; }
+.hint-day { margin: -4px 0 12px; font-size: 12px; color: var(--muted); line-height: 1.4; }
 .stat-line { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; padding: 12px; }
 .stat-line > div { display: flex; flex-direction: column; }
 .stat-line b { font-size: 20px; }
@@ -76,6 +81,18 @@ textarea { resize: vertical; }
 .k-gym { background: var(--accent-soft); color: var(--accent); }
 .k-fb { background: var(--fb-soft); color: var(--fb); }
 .k-rest { background: #eef1f6; color: var(--muted); }
+.k-home { background: #f1eaff; color: #6d28d9; }
+.k-cardio { background: #fff1de; color: #b45309; }
+.day-right { display: flex; align-items: center; gap: 6px; }
+.sheet-back { position: fixed; inset: 0; background: rgba(12,18,28,.45); display: flex; align-items: flex-end; justify-content: center; z-index: 50; }
+.sheet { background: var(--card); width: 100%; max-width: 520px; border-radius: 18px 18px 0 0; padding: 16px 16px 22px; box-shadow: 0 -8px 30px rgba(0,0,0,.18); }
+.sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+.dayopts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+.dayopt { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; font: inherit; color: var(--ink); cursor: pointer; text-align: left; }
+.dayopt b { font-size: 15px; }
+.dayopt span { font-size: 11px; color: var(--muted); }
+.dayopt.on { border-color: var(--accent); background: var(--accent-soft); }
+.dayopt.on span { color: var(--accent); }
 
 /* тренировка */
 .ex-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }

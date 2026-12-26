@@ -54,6 +54,26 @@
     return Math.max(1, Math.min(6, Math.round(n)));
   }
 
+  // ручная сетка дней: пользователь сам выбирает, что в какой день
+  var DAY_KINDS = [
+    { kind: 'football', label: 'Футбол', title: 'Футбол', template: 'FOOTBALL' },
+    { kind: 'gym', label: 'Тренажёрка', title: 'Зал', template: 'GYM' },
+    { kind: 'cardio', label: 'Кардио', title: 'Кардио', template: 'CARDIO' },
+    { kind: 'home', label: 'Дом', title: 'Дом', template: 'HOME' },
+    { kind: 'rest', label: 'Отдых', title: 'Отдых', template: null }
+  ];
+  function applyDayOverrides(days, overrides) {
+    if (!overrides) return days;
+    var byKind = {};
+    DAY_KINDS.forEach(function (k) { byKind[k.kind] = k; });
+    days.forEach(function (d) {
+      var k = overrides[d.date];
+      if (!k || !byKind[k]) return;
+      d.kind = k; d.title = byKind[k].title; d.template = byKind[k].template; d.reason = ''; d.manual = true;
+    });
+    return days;
+  }
+
   function planWeek(opts) {
     var mode = opts.mode === 'B' ? 'B' : 'A';
     var start = weekStart(opts.weekStart);
@@ -116,6 +136,7 @@
     days.forEach(function (d) {
       if (d.kind === 'rest' && blocked[d.date] && !d.reason) d.reason = 'перенос: ' + (blocked[d.date] === 'футбол' ? 'футбол' : 'тяжело после футбола');
     });
+    applyDayOverrides(days, opts.overrides);
     return days;
   }
 
@@ -365,7 +386,7 @@
   var api = {
     MONTHS_RU: MONTHS_RU, DOW_RU: DOW_RU, TEMPLATES: TEMPLATES, GYM_ORDER: GYM_ORDER,
     iso: iso, parseISO: parseISO, addDays: addDays, dowISO: dowISO, weekStart: weekStart, fmtDate: fmtDate, monthStart: monthStart, monthEnd: monthEnd,
-    templateItems: templateItems, templateTitle: templateTitle, planWeek: planWeek, defaultGymCount: defaultGymCount, weekGymCountFrom: weekGymCountFrom, gymTemplateByIndex: gymTemplateByIndex,
+    templateItems: templateItems, templateTitle: templateTitle, planWeek: planWeek, DAY_KINDS: DAY_KINDS, defaultGymCount: defaultGymCount, weekGymCountFrom: weekGymCountFrom, gymTemplateByIndex: gymTemplateByIndex,
     e1rm: e1rm, buildReport: buildReport, recommendations: recommendations, nutritionHints: nutritionHints, buildDemoData: buildDemoData, EXERCISES_PLAIN: EXERCISES_PLAIN, buildCsv: buildCsv
   };
   root.GymLogic = api;
