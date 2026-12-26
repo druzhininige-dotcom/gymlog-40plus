@@ -1,0 +1,289 @@
+{
+  "from": "2026-11-27",
+  "to": "2026-12-26",
+  "workouts": 16,
+  "sets": 304,
+  "volume_kg": 41178,
+  "avg_rpe": 8,
+  "exercises": [
+    {
+      "code": "db_press",
+      "name": "Жим гантелей лёжа",
+      "group": "Руки и плечи",
+      "sessions": 8,
+      "first": 30,
+      "last": 40,
+      "delta_pct": 33.3,
+      "status": "прогресс"
+    },
+    {
+      "code": "mobility",
+      "name": "Мобильность (суставная гимнастика)",
+      "group": "Дом и мобильность",
+      "sessions": 8,
+      "first": 1,
+      "last": 1,
+      "delta_pct": 0,
+      "status": "плато"
+    },
+    {
+      "code": "plank",
+      "name": "Планка",
+      "group": "Спина и кор",
+      "sessions": 8,
+      "first": 12,
+      "last": 12,
+      "delta_pct": 0,
+      "status": "плато"
+    },
+    {
+      "code": "lat_pulldown",
+      "name": "Тяга верхнего блока",
+      "group": "Спина и кор",
+      "sessions": 8,
+      "first": 66.5,
+      "last": 77,
+      "delta_pct": 15.8,
+      "status": "прогресс"
+    },
+    {
+      "code": "football",
+      "name": "Футбол",
+      "group": "Кардио",
+      "sessions": 8,
+      "first": 1,
+      "last": 1,
+      "delta_pct": 0,
+      "status": "плато"
+    },
+    {
+      "code": "bird_dog",
+      "name": "Bird-dog (ласточка на четвереньках)",
+      "group": "Спина и кор",
+      "sessions": 8,
+      "first": 13,
+      "last": 16,
+      "delta_pct": 23.1,
+      "status": "прогресс"
+    },
+    {
+      "code": "pallof",
+      "name": "Pallof press с резинкой",
+      "group": "Спина и кор",
+      "sessions": 8,
+      "first": 12,
+      "last": 12,
+      "delta_pct": 0,
+      "status": "плато"
+    },
+    {
+      "code": "lateral_raise",
+      "name": "Боковые подъёмы гантелей",
+      "group": "Руки и плечи",
+      "sessions": 6,
+      "first": 12,
+      "last": 12,
+      "delta_pct": 0,
+      "status": "плато"
+    },
+    {
+      "code": "band_row",
+      "name": "Тяга резинки к поясу",
+      "group": "Спина и кор",
+      "sessions": 6,
+      "first": 14,
+      "last": 14,
+      "delta_pct": 0,
+      "status": "плато"
+    },
+    {
+      "code": "side_plank",
+      "name": "Боковая планка",
+      "group": "Спина и кор",
+      "sessions": 5,
+      "first": 12,
+      "last": 12,
+      "delta_pct": 0,
+      "status": "плато"
+    },
+    {
+      "code": "leg_press_limited",
+      "name": "Жим ногами (ограниченная амплитуда)",
+      "group": "Ноги и колени",
+      "sessions": 5,
+      "first": 136.5,
+      "last": 150.5,
+      "delta_pct": 10.3,
+      "status": "прогресс"
+    },
+    {
+      "code": "hip_abduction_band",
+      "name": "Отведения ног с резинкой",
+      "group": "Ноги и колени",
+      "sessions": 5,
+      "first": 12,
+      "last": 12,
+      "delta_pct": 0,
+      "status": "плато"
+    },
+    {
+      "code": "bench_dips",
+      "name": "Отжимания от скамьи",
+      "group": "Руки и плечи",
+      "sessions": 5,
+      "first": 13.5,
+      "last": 15.5,
+      "delta_pct": 14.8,
+      "status": "прогресс"
+    },
+    {
+      "code": "leg_ext",
+      "name": "Разгибание ног в тренажёре",
+      "group": "Ноги и колени",
+      "sessions": 5,
+      "first": 40.7,
+      "last": 36.3,
+      "delta_pct": -10.8,
+      "status": "регресс"
+    },
+    {
+      "code": "leg_curl",
+      "name": "Сгибание ног в тренажёре",
+      "group": "Ноги и колени",
+      "sessions": 5,
+      "first": 12,
+      "last": 12,
+      "delta_pct": 0,
+      "status": "плато"
+    },
+    {
+      "code": "glute_bridge_band",
+      "name": "Ягодичный мост с резинкой",
+      "group": "Ноги и колени",
+      "sessions": 5,
+      "first": 12,
+      "last": 12,
+      "delta_pct": 0,
+      "status": "плато"
+    },
+    {
+      "code": "db_shoulder_press",
+      "name": "Жим гантелей сидя",
+      "group": "Руки и плечи",
+      "sessions": 3,
+      "first": 12,
+      "last": 12,
+      "delta_pct": 0,
+      "status": "плато"
+    },
+    {
+      "code": "band_fly",
+      "name": "Разведения с резинкой",
+      "group": "Руки и плечи",
+      "sessions": 3,
+      "first": 14,
+      "last": 15.5,
+      "delta_pct": 10.7,
+      "status": "прогресс"
+    },
+    {
+      "code": "glute_bridge",
+      "name": "Ягодичный мост",
+      "group": "Ноги и колени",
+      "sessions": 3,
+      "first": 14,
+      "last": 15.5,
+      "delta_pct": 10.7,
+      "status": "прогресс"
+    }
+  ],
+  "symptoms": {
+    "knees_before": {
+      "n": 16,
+      "avg": 2,
+      "max": 3
+    },
+    "knees_after": {
+      "n": 16,
+      "avg": 3,
+      "max": 4
+    },
+    "groin_before": {
+      "n": 8,
+      "avg": 3.1,
+      "max": 5
+    },
+    "groin_during": {
+      "n": 8,
+      "avg": 4,
+      "max": 6
+    },
+    "groin_after": {
+      "n": 8,
+      "avg": 5,
+      "max": 7
+    },
+    "back": {
+      "n": 16,
+      "avg": 2,
+      "max": 2
+    },
+    "swelling": {
+      "n": 24,
+      "avg": 3.3,
+      "max": 4
+    },
+    "swelling_by_time": [
+      {
+        "time": "утро",
+        "n": 8,
+        "avg": 3,
+        "max": 3
+      },
+      {
+        "time": "вечер",
+        "n": 16,
+        "avg": 3.5,
+        "max": 4
+      }
+    ]
+  },
+  "allergy_notes": [
+    {
+      "date": "2026-12-01",
+      "text": "после улицы чихал, слезились глаза (пыльца)"
+    },
+    {
+      "date": "2026-12-05",
+      "text": "после улицы чихал, слезились глаза (пыльца)"
+    },
+    {
+      "date": "2026-12-08",
+      "text": "после улицы чихал, слезились глаза (пыльца)"
+    },
+    {
+      "date": "2026-12-12",
+      "text": "после улицы чихал, слезились глаза (пыльца)"
+    },
+    {
+      "date": "2026-12-15",
+      "text": "после улицы чихал, слезились глаза (пыльца)"
+    },
+    {
+      "date": "2026-12-19",
+      "text": "после улицы чихал, слезились глаза (пыльца)"
+    },
+    {
+      "date": "2026-12-22",
+      "text": "после улицы чихал, слезились глаза (пыльца)"
+    },
+    {
+      "date": "2026-12-26",
+      "text": "после улицы чихал, слезились глаза (пыльца)"
+    }
+  ],
+  "recommendations": [
+    "Пах после/во время футбола 7/10. На 1–2 недели уберите «Отведения ног с резинкой» и «Тягу резинки к поясу» → «Ягодичный мост», уменьшите объём бега; футбол — по самочувствию, без рывков. Боль в паху, которая не проходит или отдаёт в яичко/живот — к врачу."
+  ],
+  "doctor_warning": "Материал образовательный, не медицинская рекомендация и не диагноз. При усилении боли или отёчности прекратите упражнение и обратитесь к врачу."
+}

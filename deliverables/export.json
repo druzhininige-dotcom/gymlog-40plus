@@ -1,0 +1,3905 @@
+{
+  "app": "GymLog 40+",
+  "version": "1.0",
+  "exported_at": "2026-12-26T04:08:02.858Z",
+  "profile": {
+    "name": "Артём",
+    "age": 40,
+    "weight_kg": 100,
+    "height_cm": 180,
+    "sex": "м",
+    "allergies": "пыльца (сезонно), молочный белок",
+    "restrictions": "приседания исключены (спина, колени); пах — при боли замена упражнения",
+    "mode": "A",
+    "football_days": [
+      2,
+      6
+    ],
+    "hard_after_football": 1,
+    "created_at": "2026-11-28T09:00:00+10:00"
+  },
+  "exercises": [
+    {
+      "code": "bird_dog",
+      "name": "Bird-dog (ласточка на четвереньках)",
+      "group_name": "Спина и кор",
+      "place": "дом/зал",
+      "equipment": "коврик",
+      "is_cardio": 0,
+      "knee_load": 0,
+      "groin_load": 0,
+      "back_load": 1,
+      "scheme": "3 × 8–10 на сторону",
+      "substitute": "plank",
+      "how_to": "Опора на кисти и колени. Медленно вытянуть противоположные руку и ногу, задержка 2 с, вернуться. Спина ровная, без прогиба."
+    },
+    {
+      "code": "plank",
+      "name": "Планка",
+      "group_name": "Спина и кор",
+      "place": "дом/зал",
+      "equipment": "коврик",
+      "is_cardio": 0,
+      "knee_load": 0,
+      "groin_load": 0,
+      "back_load": 1,
+      "scheme": "3 × 20–40 с",
+      "substitute": "bird_dog",
+      "how_to": "Локти под плечами, таз не провисает и не задран. Дыхание ровное, поясница без боли."
+    },
+    {
+      "code": "side_plank",
+      "name": "Боковая планка",
+      "group_name": "Спина и кор",
+      "place": "дом/зал",
+      "equipment": "коврик",
+      "is_cardio": 0,
+      "knee_load": 0,
+      "groin_load": 1,
+      "back_load": 1,
+      "scheme": "3 × 15–30 с на сторону",
+      "substitute": "plank",
+      "how_to": "Опора на предплечье и колено (облегчённый вариант) или стопу. Корпус в одну линию, без провала таза."
+    },
+    {
+      "code": "pallof",
+      "name": "Pallof press с резинкой",
+      "group_name": "Спина и кор",
+      "place": "зал/дом",
+      "equipment": "резинка",
+      "is_cardio": 0,
+      "knee_load": 0,
+      "groin_load": 1,
+      "back_load": 1,
+      "scheme": "3 × 10 на сторону",
+      "substitute": "plank",
+      "how_to": "Резинка закреплена сбоку на уровне груди. Выжать руки вперёд и удержать, не давая корпусу повернуться. Стоять устойчиво, ноги на ширине таза."
+    },
+    {
+      "code": "lat_pulldown",
+      "name": "Тяга верхнего блока",
+      "group_name": "Спина и кор",
+      "place": "зал",
+      "equipment": "блок",
+      "is_cardio": 0,
+      "knee_load": 0,
+      "groin_load": 0,
+      "back_load": 1,
+      "scheme": "3 × 10–12",
+      "substitute": "band_row",
+      "how_to": "Хват шире плеч, тянуть к верху груди, лопатки свести. Корпус чуть отклонён, без раскачки."
+    },
+    {
+      "code": "band_row",
+      "name": "Тяга резинки к поясу",
+      "group_name": "Спина и кор",
+      "place": "зал/дом",
+      "equipment": "резинка",
+      "is_cardio": 0,
+      "knee_load": 0,
+      "groin_load": 1,
+      "back_load": 1,
+      "scheme": "3 × 12–15",
+      "substitute": "lat_pulldown",
+      "how_to": "Резинка закреплена перед собой. Тянуть локти назад к поясу, лопатки свести. Таз и поясница неподвижны."
+    },
+    {
+      "code": "glute_bridge",
+      "name": "Ягодичный мост",
+      "group_name": "Ноги и колени",
+      "place": "дом/зал",
+      "equipment": "коврик",
+      "is_cardio": 0,
+      "knee_load": 1,
+      "groin_load": 0,
+      "back_load": 1,
+      "scheme": "3 × 12–15",
+      "substitute": "glute_bridge_band",
+      "how_to": "Лёжа на спине, стопы под коленями. Поднять таз до прямой линии, задержка 1–2 с. Без прогиба в пояснице."
+    },
+    {
+      "code": "leg_press_limited",
+      "name": "Жим ногами (ограниченная амплитуда)",
+      "group_name": "Ноги и колени",
+      "place": "зал",
+      "equipment": "тренажёр",
+      "is_cardio": 0,
+      "knee_load": 2,
+      "groin_load": 1,
+      "back_load": 1,
+      "scheme": "3 × 10–12",
+      "substitute": "glute_bridge_band",
+      "how_to": "Стопы на платформе, ноги НЕ выпрямлять до конца (колени чуть согнуты), глубину уменьшить — до угла ~90° и меньше. При хрусте/боли — стоп, замена."
+    },
+    {
+      "code": "leg_ext",
+      "name": "Разгибание ног в тренажёре",
+      "group_name": "Ноги и колени",
+      "place": "зал",
+      "equipment": "тренажёр",
+      "is_cardio": 0,
+      "knee_load": 2,
+      "groin_load": 0,
+      "back_load": 0,
+      "scheme": "3 × 12–15",
+      "substitute": "glute_bridge_band",
+      "how_to": "Лёгкий вес, полная амплитуда без рывка, без фиксации в крайней точке. Боль в колене > 5 — заменить."
+    },
+    {
+      "code": "leg_curl",
+      "name": "Сгибание ног в тренажёре",
+      "group_name": "Ноги и колени",
+      "place": "зал",
+      "equipment": "тренажёр",
+      "is_cardio": 0,
+      "knee_load": 1,
+      "groin_load": 0,
+      "back_load": 0,
+      "scheme": "3 × 12–15",
+      "substitute": "hip_abduction_band",
+      "how_to": "Плавный подъем и опускание, таз прижат. Работает задняя поверхность бедра — хороший противовес нагрузке на колено."
+    },
+    {
+      "code": "glute_bridge_band",
+      "name": "Ягодичный мост с резинкой",
+      "group_name": "Ноги и колени",
+      "place": "дом/зал",
+      "equipment": "резинка",
+      "is_cardio": 0,
+      "knee_load": 0,
+      "groin_load": 0,
+      "back_load": 1,
+      "scheme": "3 × 12–15",
+      "substitute": "glute_bridge",
+      "how_to": "Резинка над коленями или на бёдрах. Поднять таз, колени слегка развести наружу, задержка 2 с."
+    },
+    {
+      "code": "hip_abduction_band",
+      "name": "Отведения ног с резинкой",
+      "group_name": "Ноги и колени",
+      "place": "дом/зал",
+      "equipment": "резинка",
+      "is_cardio": 0,
+      "knee_load": 0,
+      "groin_load": 2,
+      "back_load": 0,
+      "scheme": "3 × 12–15 на сторону",
+      "substitute": "glute_bridge",
+      "how_to": "Резинка над стопами или на бёдрах. Отводить ногу в сторону небольшим диапазоном. Тянуть в паху — уменьшить амплитуду или заменить."
+    },
+    {
+      "code": "db_press",
+      "name": "Жим гантелей лёжа",
+      "group_name": "Руки и плечи",
+      "place": "зал",
+      "equipment": "гантели",
+      "is_cardio": 0,
+      "knee_load": 0,
+      "groin_load": 0,
+      "back_load": 1,
+      "scheme": "3 × 8–12",
+      "substitute": "band_fly",
+      "how_to": "Лёжа на скамье, лопатки сведены. Опускать до уровня груди, выжимать без рывка. Ступни на полу."
+    },
+    {
+      "code": "bench_dips",
+      "name": "Отжимания от скамьи",
+      "group_name": "Руки и плечи",
+      "place": "зал/дом",
+      "equipment": "скамья",
+      "is_cardio": 0,
+      "knee_load": 1,
+      "groin_load": 0,
+      "back_load": 1,
+      "scheme": "3 × 8–12",
+      "substitute": "db_press",
+      "how_to": "Ладони на краю скамьи, локти назад. Опускаться до комфортного угла, без боли в плече и коленях (ноги согнуты)."
+    },
+    {
+      "code": "band_fly",
+      "name": "Разведения с резинкой",
+      "group_name": "Руки и плечи",
+      "place": "дом/зал",
+      "equipment": "резинка",
+      "is_cardio": 0,
+      "knee_load": 0,
+      "groin_load": 0,
+      "back_load": 0,
+      "scheme": "3 × 12–15",
+      "substitute": "db_press",
+      "how_to": "Резинка за спиной или закреплена. Сводить руки перед грудью, локти чуть согнуты. Без рывка."
+    },
+    {
+      "code": "db_shoulder_press",
+      "name": "Жим гантелей сидя",
+      "group_name": "Руки и плечи",
+      "place": "зал/дом",
+      "equipment": "гантели",
+      "is_cardio": 0,
+      "knee_load": 0,
+      "groin_load": 0,
+      "back_load": 1,
+      "scheme": "3 × 8–12",
+      "substitute": "lateral_raise",
+      "how_to": "Спина прижата к спинке, пресс напряжён. Выжимать вверх без прогиба в пояснице."
+    },
+    {
+      "code": "lateral_raise",
+      "name": "Боковые подъёмы гантелей",
+      "group_name": "Руки и плечи",
+      "place": "зал/дом",
+      "equipment": "гантели",
+      "is_cardio": 0,
+      "knee_load": 0,
+      "groin_load": 0,
+      "back_load": 0,
+      "scheme": "3 × 12–15",
+      "substitute": "band_fly",
+      "how_to": "Лёгкие гантели, подъём до уровня плеч, локти чуть согнуты. Без раскачки корпусом."
+    },
+    {
+      "code": "football",
+      "name": "Футбол",
+      "group_name": "Кардио",
+      "place": "улица/зал",
+      "equipment": "—",
+      "is_cardio": 1,
+      "knee_load": 3,
+      "groin_load": 3,
+      "back_load": 1,
+      "scheme": "игра",
+      "substitute": "walk",
+      "how_to": "Перед игрой — разминка и мобильность 8–10 мин. Отмечайте пах до / во время / после игры."
+    },
+    {
+      "code": "run",
+      "name": "Бег",
+      "group_name": "Кардио",
+      "place": "улица",
+      "equipment": "кроссовки",
+      "is_cardio": 1,
+      "knee_load": 2,
+      "groin_load": 1,
+      "back_load": 1,
+      "scheme": "10–20 мин",
+      "substitute": "walk",
+      "how_to": "Спокойный темп, мягкая постановка стопы. При боли в колене — перейти на ходьбу или эллипс."
+    },
+    {
+      "code": "bike",
+      "name": "Велосипед / велотренажёр",
+      "group_name": "Кардио",
+      "place": "улица/зал",
+      "equipment": "велосипед",
+      "is_cardio": 1,
+      "knee_load": 1,
+      "groin_load": 1,
+      "back_load": 0,
+      "scheme": "10–20 мин",
+      "substitute": "walk",
+      "how_to": "Сиденье так, чтобы нога в нижней точке была чуть согнута. Спокойный каденс, без «стоячей» езды."
+    },
+    {
+      "code": "elliptical",
+      "name": "Эллипс",
+      "group_name": "Кардио",
+      "place": "зал",
+      "equipment": "тренажёр",
+      "is_cardio": 1,
+      "knee_load": 1,
+      "groin_load": 0,
+      "back_load": 0,
+      "scheme": "10–15 мин",
+      "substitute": "walk",
+      "how_to": "Ровный темп, без резких ускорений. Хорошая замена бегу при чувствительных коленях."
+    },
+    {
+      "code": "walk",
+      "name": "Ходьба 10–15 мин",
+      "group_name": "Кардио",
+      "place": "улица/дом",
+      "equipment": "—",
+      "is_cardio": 1,
+      "knee_load": 0,
+      "groin_load": 0,
+      "back_load": 0,
+      "scheme": "10–15 мин",
+      "substitute": "walk",
+      "how_to": "Спокойный шаг, ровное дыхание. Подходит как разминка, заминка и кардио в дни отдыха."
+    },
+    {
+      "code": "mobility",
+      "name": "Мобильность (суставная гимнастика)",
+      "group_name": "Дом и мобильность",
+      "place": "дом",
+      "equipment": "коврик",
+      "is_cardio": 0,
+      "knee_load": 0,
+      "groin_load": 0,
+      "back_load": 0,
+      "scheme": "8–10 мин",
+      "substitute": "walk",
+      "how_to": "Круги плечами, тазом, наклоны без боли, «кошка-корова» в комфортной амплитуде, растяжка задней поверхности бедра."
+    }
+  ],
+  "workouts": [
+    {
+      "id": 1,
+      "date": "2026-11-23",
+      "type": "gym",
+      "focus": "Зал A · Верх тела + кор",
+      "template": "A",
+      "status": "done",
+      "duration_min": 55,
+      "note": "",
+      "feel_after_football": null,
+      "hard_after": 0,
+      "replaced": "{}",
+      "sets": [
+        {
+          "set_no": 1,
+          "exercise_code": "db_press",
+          "weight": 20,
+          "reps": 10,
+          "rpe": 7
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "db_press",
+          "weight": 20,
+          "reps": 9,
+          "rpe": 7.5
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "db_press",
+          "weight": 20,
+          "reps": 8,
+          "rpe": 8
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "bench_dips",
+          "weight": 0,
+          "reps": 12,
+          "rpe": 7.5
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "bench_dips",
+          "weight": 0,
+          "reps": 11,
+          "rpe": 8
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "bench_dips",
+          "weight": 0,
+          "reps": 10,
+          "rpe": 8.5
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "lat_pulldown",
+          "weight": 45,
+          "reps": 12,
+          "rpe": 8
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "lat_pulldown",
+          "weight": 45,
+          "reps": 11,
+          "rpe": 8.5
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "lat_pulldown",
+          "weight": 45,
+          "reps": 10,
+          "rpe": 9
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "band_row",
+          "weight": 0,
+          "reps": 14,
+          "rpe": 7
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "band_row",
+          "weight": 0,
+          "reps": 13,
+          "rpe": 7.5
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "band_row",
+          "weight": 0,
+          "reps": 12,
+          "rpe": 8
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "band_fly",
+          "weight": 0,
+          "reps": 12,
+          "rpe": 7.5
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "band_fly",
+          "weight": 0,
+          "reps": 11,
+          "rpe": 8
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "band_fly",
+          "weight": 0,
+          "reps": 10,
+          "rpe": 8.5
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "db_shoulder_press",
+          "weight": 0,
+          "reps": 12,
+          "rpe": 8
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "db_shoulder_press",
+          "weight": 0,
+          "reps": 11,
+          "rpe": 8.5
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "db_shoulder_press",
+          "weight": 0,
+          "reps": 10,
+          "rpe": 9
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "lateral_raise",
+          "weight": 0,
+          "reps": 12,
+          "rpe": 7
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "lateral_raise",
+          "weight": 0,
+          "reps": 11,
+          "rpe": 7.5
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "lateral_raise",
+          "weight": 0,
+          "reps": 10,
+          "rpe": 8
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "pallof",
+          "weight": 0,
+          "reps": 12,
+          "rpe": 7.5
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "pallof",
+          "weight": 0,
+          "reps": 11,
+          "rpe": 8
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "pallof",
+          "weight": 0,
+          "reps": 10,
+          "rpe": 8.5
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "bird_dog",
+          "weight": 0,
+          "reps": 12,
+          "rpe": 8
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "bird_dog",
+          "weight": 0,
+          "reps": 11,
+          "rpe": 8.5
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "bird_dog",
+          "weight": 0,
+          "reps": 10,
+          "rpe": 9
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "plank",
+          "weight": 0,
+          "reps": 12,
+          "rpe": 7
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "plank",
+          "weight": 0,
+          "reps": 11,
+          "rpe": 7.5
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "plank",
+          "weight": 0,
+          "reps": 10,
+          "rpe": 8
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "side_plank",
+          "weight": 0,
+          "reps": 12,
+          "rpe": 7.5
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "side_plank",
+          "weight": 0,
+          "reps": 11,
+          "rpe": 8
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "side_plank",
+          "weight": 0,
+          "reps": 10,
+          "rpe": 8.5
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "glute_bridge",
+          "weight": 0,
+          "reps": 12,
+          "rpe": 8
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "glute_bridge",
+          "weight": 0,
+          "reps": 11,
+          "rpe": 8.5
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "glute_bridge",
+          "weight": 0,
+          "reps": 10,
+          "rpe": 9
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "date": "2026-11-25",
+      "type": "gym",
+      "focus": "Зал B · Ноги + кор",
+      "template": "B",
+      "status": "done",
+      "duration_min": 55,
+      "note": "",
+      "feel_after_football": null,
+      "hard_after": 0,
+      "replaced": "{}",
+      "sets": [
+        {
+          "set_no": 1,
+          "exercise_code": "leg_press_limited",
+          "weight": 90,
+          "reps": 12,
+          "rpe": 7
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "leg_press_limited",
+          "weight": 90,
+          "reps": 11,
+          "rpe": 7.5
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "leg_press_limited",
+          "weight": 90,
+          "reps": 10,
+          "rpe": 8
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "leg_ext",
+          "weight": 30,
+          "reps": 14,
+          "rpe": 7.5
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "leg_ext",
+          "weight": 30,
+          "reps": 13,
+          "rpe": 8
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "leg_ext",
+          "weight": 30,
+          "reps": 12,
+          "rpe": 8.5
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "leg_curl",
+          "weight": 0,
+          "reps": 12,
+          "rpe": 8
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "leg_curl",
+          "weight": 0,
+          "reps": 11,
+          "rpe": 8.5
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "leg_curl",
+          "weight": 0,
+          "reps": 10,
+          "rpe": 9
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "glute_bridge_band",
+          "weight": 0,
+          "reps": 12,
+          "rpe": 7
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "glute_bridge_band",
+          "weight": 0,
+          "reps": 11,
+          "rpe": 7.5
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "glute_bridge_band",
+          "weight": 0,
+          "reps": 10,
+          "rpe": 8
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "hip_abduction_band",
+          "weight": 0,
+          "reps": 12,
+          "rpe": 7.5
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "hip_abduction_band",
+          "weight": 0,
+          "reps": 11,
+          "rpe": 8
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "hip_abduction_band",
+          "weight": 0,
+          "reps": 10,
+          "rpe": 8.5
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "lat_pulldown",
+          "weight": 45,
+          "reps": 12,
+          "rpe": 8
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "lat_pulldown",
+          "weight": 45,
+          "reps": 11,
+          "rpe": 8.5
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "lat_pulldown",
+          "weight": 45,
+          "reps": 10,
+          "rpe": 9
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "db_press",
+          "weight": 20,
+          "reps": 10,
+          "rpe": 7
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "db_press",
+          "weight": 20,
+          "reps": 9,
+          "rpe": 7.5
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "db_press",
+          "weight": 20,
+          "reps": 8,
+          "rpe": 8
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "bench_dips",
+          "weight": 0,
+          "reps": 12,
+          "rpe": 7.5
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "bench_dips",
+          "weight": 0,
+          "reps": 11,
+          "rpe": 8
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "bench_dips",
+          "weight": 0,
+          "reps": 10,
+          "rpe": 8.5
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "pallof",
+          "weight": 0,
+          "reps": 12,
+          "rpe": 8
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "pallof",
+          "weight": 0,
+          "reps": 11,
+          "rpe": 8.5
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "pallof",
+          "weight": 0,
+          "reps": 10,
+          "rpe": 9
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "plank",
+          "weight": 0,
+          "reps": 12,
+          "rpe": 7
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "plank",
+          "weight": 0,
+          "reps": 11,
+          "rpe": 7.5
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "plank",
+          "weight": 0,
+          "reps": 10,
+          "rpe": 8
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "bird_dog",
+          "weight": 0,
+          "reps": 12,
+          "rpe": 7.5
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "bird_dog",
+          "weight": 0,
+          "reps": 11,
+          "rpe": 8
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "bird_dog",
+          "weight": 0,
+          "reps": 10,
+          "rpe": 8.5
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "side_plank",
+          "weight": 0,
+          "reps": 12,
+          "rpe": 8
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "side_plank",
+          "weight": 0,
+          "reps": 11,
+          "rpe": 8.5
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "side_plank",
+          "weight": 0,
+          "reps": 10,
+          "rpe": 9
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "date": "2026-11-30",
+      "type": "gym",
+      "focus": "Зал C · Всё тело",
+      "template": "C",
+      "status": "done",
+      "duration_min": 55,
+      "note": "",
+      "feel_after_football": null,
+      "hard_after": 0,
+      "replaced": "{}",
+      "sets": [
+        {
+          "set_no": 1,
+          "exercise_code": "leg_press_limited",
+          "weight": 95,
+          "reps": 12,
+          "rpe": 7
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "leg_press_limited",
+          "weight": 95,
+          "reps": 11,
+          "rpe": 7.5
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "leg_press_limited",
+          "weight": 95,
+          "reps": 10,
+          "rpe": 8
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "leg_ext",
+          "weight": 28.5,
+          "reps": 14,
+          "rpe": 7.5
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "leg_ext",
+          "weight": 28.5,
+          "reps": 13,
+          "rpe": 8
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "leg_ext",
+          "weight": 28.5,
+          "reps": 12,
+          "rpe": 8.5
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "leg_curl",
+          "weight": 0,
+          "reps": 12,
+          "rpe": 8
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "leg_curl",
+          "weight": 0,
+          "reps": 11,
+          "rpe": 8.5
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "leg_curl",
+          "weight": 0,
+          "reps": 10,
+          "rpe": 9
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "glute_bridge_band",
+          "weight": 0,
+          "reps": 12,
+          "rpe": 7
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "glute_bridge_band",
+          "weight": 0,
+          "reps": 11,
+          "rpe": 7.5
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "glute_bridge_band",
+          "weight": 0,
+          "reps": 10,
+          "rpe": 8
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "hip_abduction_band",
+          "weight": 0,
+          "reps": 12,
+          "rpe": 7.5
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "hip_abduction_band",
+          "weight": 0,
+          "reps": 11,
+          "rpe": 8
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "hip_abduction_band",
+          "weight": 0,
+          "reps": 10,
+          "rpe": 8.5
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "db_press",
+          "weight": 22.5,
+          "reps": 10,
+          "rpe": 8
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "db_press",
+          "weight": 22.5,
+          "reps": 9,
+          "rpe": 8.5
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "db_press",
+          "weight": 22.5,
+          "reps": 8,
+          "rpe": 9
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "lat_pulldown",
+          "weight": 47.5,
+          "reps": 12,
+          "rpe": 7
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "lat_pulldown",
+          "weight": 47.5,
+          "reps": 11,
+          "rpe": 7.5
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "lat_pulldown",
+          "weight": 47.5,
+          "reps": 10,
+          "rpe": 8
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "band_row",
+          "weight": 0,
+          "reps": 14,
+          "rpe": 7.5
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "band_row",
+          "weight": 0,
+          "reps": 13,
+          "rpe": 8
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "band_row",
+          "weight": 0,
+          "reps": 12,
+          "rpe": 8.5
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "lateral_raise",
+          "weight": 0,
+          "reps": 12,
+          "rpe": 8
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "lateral_raise",
+          "weight": 0,
+          "reps": 11,
+          "rpe": 8.5
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "lateral_raise",
+          "weight": 0,
+          "reps": 10,
+          "rpe": 9
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "bird_dog",
+          "weight": 0,
+          "reps": 13,
+          "rpe": 7
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "bird_dog",
+          "weight": 0,
+          "reps": 12,
+          "rpe": 7.5
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "bird_dog",
+          "weight": 0,
+          "reps": 11,
+          "rpe": 8
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "plank",
+          "weight": 0,
+          "reps": 12,
+          "rpe": 7.5
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "plank",
+          "weight": 0,
+          "reps": 11,
+          "rpe": 8
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "plank",
+          "weight": 0,
+          "reps": 10,
+          "rpe": 8.5
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "pallof",
+          "weight": 0,
+          "reps": 12,
+          "rpe": 8
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "pallof",
+          "weight": 0,
+          "reps": 11,
+          "rpe": 8.5
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "pallof",
+          "weight": 0,
+          "reps": 10,
+          "rpe": 9
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "date": "2026-12-01",
+      "type": "football",
+      "focus": "Футбол",
+      "template": "FOOTBALL",
+      "status": "done",
+      "duration_min": 70,
+      "note": "Игра в обычном темпе",
+      "feel_after_football": 4,
+      "hard_after": 0,
+      "replaced": "{}",
+      "sets": [
+        {
+          "set_no": 1,
+          "exercise_code": "mobility",
+          "weight": 0,
+          "reps": 1,
+          "rpe": null
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "football",
+          "weight": 0,
+          "reps": 1,
+          "rpe": null
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "date": "2026-12-02",
+      "type": "gym",
+      "focus": "Зал A · Верх тела + кор",
+      "template": "A",
+      "status": "done",
+      "duration_min": 55,
+      "note": "",
+      "feel_after_football": null,
+      "hard_after": 0,
+      "replaced": "{}",
+      "sets": [
+        {
+          "set_no": 1,
+          "exercise_code": "db_press",
+          "weight": 22.5,
+          "reps": 10,
+          "rpe": 7
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "db_press",
+          "weight": 22.5,
+          "reps": 9,
+          "rpe": 7.5
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "db_press",
+          "weight": 22.5,
+          "reps": 8,
+          "rpe": 8
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "bench_dips",
+          "weight": 0,
+          "reps": 13,
+          "rpe": 7.5
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "bench_dips",
+          "weight": 0,
+          "reps": 12,
+          "rpe": 8
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "bench_dips",
+          "weight": 0,
+          "reps": 11,
+          "rpe": 8.5
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "lat_pulldown",
+          "weight": 47.5,
+          "reps": 12,
+          "rpe": 8
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "lat_pulldown",
+          "weight": 47.5,
+          "reps": 11,
+          "rpe": 8.5
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "lat_pulldown",
+          "weight": 47.5,
+          "reps": 10,
+          "rpe": 9
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "band_row",
+          "weight": 0,
+          "reps": 14,
+          "rpe": 7
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "band_row",
+          "weight": 0,
+          "reps": 13,
+          "rpe": 7.5
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "band_row",
+          "weight": 0,
+          "reps": 12,
+          "rpe": 8
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "band_fly",
+          "weight": 0,
+          "reps": 13,
+          "rpe": 7.5
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "band_fly",
+          "weight": 0,
+          "reps": 12,
+          "rpe": 8
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "band_fly",
+          "weight": 0,
+          "reps": 11,
+          "rpe": 8.5
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "db_shoulder_press",
+          "weight": 0,
+          "reps": 12,
+          "rpe": 8
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "db_shoulder_press",
+          "weight": 0,
+          "reps": 11,
+          "rpe": 8.5
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "db_shoulder_press",
+          "weight": 0,
+          "reps": 10,
+          "rpe": 9
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "lateral_raise",
+          "weight": 0,
+          "reps": 12,
+          "rpe": 7
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "lateral_raise",
+          "weight": 0,
+          "reps": 11,
+          "rpe": 7.5
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "lateral_raise",
+          "weight": 0,
+          "reps": 10,
+          "rpe": 8
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "pallof",
+          "weight": 0,
+          "reps": 12,
+          "rpe": 7.5
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "pallof",
+          "weight": 0,
+          "reps": 11,
+          "rpe": 8
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "pallof",
+          "weight": 0,
+          "reps": 10,
+          "rpe": 8.5
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "bird_dog",
+          "weight": 0,
+          "reps": 13,
+          "rpe": 8
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "bird_dog",
+          "weight": 0,
+          "reps": 12,
+          "rpe": 8.5
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "bird_dog",
+          "weight": 0,
+          "reps": 11,
+          "rpe": 9
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "plank",
+          "weight": 0,
+          "reps": 12,
+          "rpe": 7
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "plank",
+          "weight": 0,
+          "reps": 11,
+          "rpe": 7.5
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "plank",
+          "weight": 0,
+          "reps": 10,
+          "rpe": 8
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "side_plank",
+          "weight": 0,
+          "reps": 12,
+          "rpe": 7.5
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "side_plank",
+          "weight": 0,
+          "reps": 11,
+          "rpe": 8
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "side_plank",
+          "weight": 0,
+          "reps": 10,
+          "rpe": 8.5
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "glute_bridge",
+          "weight": 0,
+          "reps": 13,
+          "rpe": 8
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "glute_bridge",
+          "weight": 0,
+          "reps": 12,
+          "rpe": 8.5
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "glute_bridge",
+          "weight": 0,
+          "reps": 11,
+          "rpe": 9
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "date": "2026-12-05",
+      "type": "football",
+      "focus": "Футбол",
+      "template": "FOOTBALL",
+      "status": "done",
+      "duration_min": 70,
+      "note": "Игра в обычном темпе",
+      "feel_after_football": 4,
+      "hard_after": 0,
+      "replaced": "{}",
+      "sets": [
+        {
+          "set_no": 1,
+          "exercise_code": "mobility",
+          "weight": 0,
+          "reps": 1,
+          "rpe": null
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "football",
+          "weight": 0,
+          "reps": 1,
+          "rpe": null
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "date": "2026-12-07",
+      "type": "gym",
+      "focus": "Зал B · Ноги + кор",
+      "template": "B",
+      "status": "done",
+      "duration_min": 55,
+      "note": "",
+      "feel_after_football": null,
+      "hard_after": 0,
+      "replaced": "{}",
+      "sets": [
+        {
+          "set_no": 1,
+          "exercise_code": "leg_press_limited",
+          "weight": 100,
+          "reps": 12,
+          "rpe": 7
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "leg_press_limited",
+          "weight": 100,
+          "reps": 11,
+          "rpe": 7.5
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "leg_press_limited",
+          "weight": 100,
+          "reps": 10,
+          "rpe": 8
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "leg_ext",
+          "weight": 27,
+          "reps": 14,
+          "rpe": 7.5
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "leg_ext",
+          "weight": 27,
+          "reps": 13,
+          "rpe": 8
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "leg_ext",
+          "weight": 27,
+          "reps": 12,
+          "rpe": 8.5
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "leg_curl",
+          "weight": 0,
+          "reps": 12,
+          "rpe": 8
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "leg_curl",
+          "weight": 0,
+          "reps": 11,
+          "rpe": 8.5
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "leg_curl",
+          "weight": 0,
+          "reps": 10,
+          "rpe": 9
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "glute_bridge_band",
+          "weight": 0,
+          "reps": 12,
+          "rpe": 7
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "glute_bridge_band",
+          "weight": 0,
+          "reps": 11,
+          "rpe": 7.5
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "glute_bridge_band",
+          "weight": 0,
+          "reps": 10,
+          "rpe": 8
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "hip_abduction_band",
+          "weight": 0,
+          "reps": 12,
+          "rpe": 7.5
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "hip_abduction_band",
+          "weight": 0,
+          "reps": 11,
+          "rpe": 8
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "hip_abduction_band",
+          "weight": 0,
+          "reps": 10,
+          "rpe": 8.5
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "lat_pulldown",
+          "weight": 50,
+          "reps": 12,
+          "rpe": 8
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "lat_pulldown",
+          "weight": 50,
+          "reps": 11,
+          "rpe": 8.5
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "lat_pulldown",
+          "weight": 50,
+          "reps": 10,
+          "rpe": 9
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "db_press",
+          "weight": 25,
+          "reps": 10,
+          "rpe": 7
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "db_press",
+          "weight": 25,
+          "reps": 9,
+          "rpe": 7.5
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "db_press",
+          "weight": 25,
+          "reps": 8,
+          "rpe": 8
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "bench_dips",
+          "weight": 0,
+          "reps": 14,
+          "rpe": 7.5
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "bench_dips",
+          "weight": 0,
+          "reps": 13,
+          "rpe": 8
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "bench_dips",
+          "weight": 0,
+          "reps": 12,
+          "rpe": 8.5
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "pallof",
+          "weight": 0,
+          "reps": 12,
+          "rpe": 8
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "pallof",
+          "weight": 0,
+          "reps": 11,
+          "rpe": 8.5
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "pallof",
+          "weight": 0,
+          "reps": 10,
+          "rpe": 9
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "plank",
+          "weight": 0,
+          "reps": 12,
+          "rpe": 7
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "plank",
+          "weight": 0,
+          "reps": 11,
+          "rpe": 7.5
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "plank",
+          "weight": 0,
+          "reps": 10,
+          "rpe": 8
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "bird_dog",
+          "weight": 0,
+          "reps": 14,
+          "rpe": 7.5
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "bird_dog",
+          "weight": 0,
+          "reps": 13,
+          "rpe": 8
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "bird_dog",
+          "weight": 0,
+          "reps": 12,
+          "rpe": 8.5
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "side_plank",
+          "weight": 0,
+          "reps": 12,
+          "rpe": 8
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "side_plank",
+          "weight": 0,
+          "reps": 11,
+          "rpe": 8.5
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "side_plank",
+          "weight": 0,
+          "reps": 10,
+          "rpe": 9
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "date": "2026-12-08",
+      "type": "football",
+      "focus": "Футбол",
+      "template": "FOOTBALL",
+      "status": "done",
+      "duration_min": 70,
+      "note": "Игра в обычном темпе",
+      "feel_after_football": 4,
+      "hard_after": 0,
+      "replaced": "{}",
+      "sets": [
+        {
+          "set_no": 1,
+          "exercise_code": "mobility",
+          "weight": 0,
+          "reps": 1,
+          "rpe": null
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "football",
+          "weight": 0,
+          "reps": 1,
+          "rpe": null
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "date": "2026-12-09",
+      "type": "gym",
+      "focus": "Зал C · Всё тело",
+      "template": "C",
+      "status": "done",
+      "duration_min": 55,
+      "note": "",
+      "feel_after_football": null,
+      "hard_after": 0,
+      "replaced": "{}",
+      "sets": [
+        {
+          "set_no": 1,
+          "exercise_code": "leg_press_limited",
+          "weight": 100,
+          "reps": 12,
+          "rpe": 7
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "leg_press_limited",
+          "weight": 100,
+          "reps": 11,
+          "rpe": 7.5
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "leg_press_limited",
+          "weight": 100,
+          "reps": 10,
+          "rpe": 8
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "leg_ext",
+          "weight": 27,
+          "reps": 14,
+          "rpe": 7.5
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "leg_ext",
+          "weight": 27,
+          "reps": 13,
+          "rpe": 8
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "leg_ext",
+          "weight": 27,
+          "reps": 12,
+          "rpe": 8.5
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "leg_curl",
+          "weight": 0,
+          "reps": 12,
+          "rpe": 8
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "leg_curl",
+          "weight": 0,
+          "reps": 11,
+          "rpe": 8.5
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "leg_curl",
+          "weight": 0,
+          "reps": 10,
+          "rpe": 9
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "glute_bridge_band",
+          "weight": 0,
+          "reps": 12,
+          "rpe": 7
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "glute_bridge_band",
+          "weight": 0,
+          "reps": 11,
+          "rpe": 7.5
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "glute_bridge_band",
+          "weight": 0,
+          "reps": 10,
+          "rpe": 8
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "hip_abduction_band",
+          "weight": 0,
+          "reps": 12,
+          "rpe": 7.5
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "hip_abduction_band",
+          "weight": 0,
+          "reps": 11,
+          "rpe": 8
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "hip_abduction_band",
+          "weight": 0,
+          "reps": 10,
+          "rpe": 8.5
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "db_press",
+          "weight": 25,
+          "reps": 10,
+          "rpe": 8
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "db_press",
+          "weight": 25,
+          "reps": 9,
+          "rpe": 8.5
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "db_press",
+          "weight": 25,
+          "reps": 8,
+          "rpe": 9
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "lat_pulldown",
+          "weight": 50,
+          "reps": 12,
+          "rpe": 7
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "lat_pulldown",
+          "weight": 50,
+          "reps": 11,
+          "rpe": 7.5
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "lat_pulldown",
+          "weight": 50,
+          "reps": 10,
+          "rpe": 8
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "band_row",
+          "weight": 0,
+          "reps": 14,
+          "rpe": 7.5
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "band_row",
+          "weight": 0,
+          "reps": 13,
+          "rpe": 8
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "band_row",
+          "weight": 0,
+          "reps": 12,
+          "rpe": 8.5
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "lateral_raise",
+          "weight": 0,
+          "reps": 12,
+          "rpe": 8
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "lateral_raise",
+          "weight": 0,
+          "reps": 11,
+          "rpe": 8.5
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "lateral_raise",
+          "weight": 0,
+          "reps": 10,
+          "rpe": 9
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "bird_dog",
+          "weight": 0,
+          "reps": 14,
+          "rpe": 7
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "bird_dog",
+          "weight": 0,
+          "reps": 13,
+          "rpe": 7.5
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "bird_dog",
+          "weight": 0,
+          "reps": 12,
+          "rpe": 8
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "plank",
+          "weight": 0,
+          "reps": 12,
+          "rpe": 7.5
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "plank",
+          "weight": 0,
+          "reps": 11,
+          "rpe": 8
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "plank",
+          "weight": 0,
+          "reps": 10,
+          "rpe": 8.5
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "pallof",
+          "weight": 0,
+          "reps": 12,
+          "rpe": 8
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "pallof",
+          "weight": 0,
+          "reps": 11,
+          "rpe": 8.5
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "pallof",
+          "weight": 0,
+          "reps": 10,
+          "rpe": 9
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "date": "2026-12-12",
+      "type": "football",
+      "focus": "Футбол",
+      "template": "FOOTBALL",
+      "status": "done",
+      "duration_min": 70,
+      "note": "Игра в обычном темпе",
+      "feel_after_football": 4,
+      "hard_after": 0,
+      "replaced": "{}",
+      "sets": [
+        {
+          "set_no": 1,
+          "exercise_code": "mobility",
+          "weight": 0,
+          "reps": 1,
+          "rpe": null
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "football",
+          "weight": 0,
+          "reps": 1,
+          "rpe": null
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "date": "2026-12-14",
+      "type": "gym",
+      "focus": "Зал A · Верх тела + кор",
+      "template": "A",
+      "status": "done",
+      "duration_min": 55,
+      "note": "",
+      "feel_after_football": null,
+      "hard_after": 0,
+      "replaced": "{}",
+      "sets": [
+        {
+          "set_no": 1,
+          "exercise_code": "db_press",
+          "weight": 27.5,
+          "reps": 10,
+          "rpe": 7
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "db_press",
+          "weight": 27.5,
+          "reps": 9,
+          "rpe": 7.5
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "db_press",
+          "weight": 27.5,
+          "reps": 8,
+          "rpe": 8
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "bench_dips",
+          "weight": 0,
+          "reps": 15,
+          "rpe": 7.5
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "bench_dips",
+          "weight": 0,
+          "reps": 14,
+          "rpe": 8
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "bench_dips",
+          "weight": 0,
+          "reps": 13,
+          "rpe": 8.5
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "lat_pulldown",
+          "weight": 52.5,
+          "reps": 12,
+          "rpe": 8
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "lat_pulldown",
+          "weight": 52.5,
+          "reps": 11,
+          "rpe": 8.5
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "lat_pulldown",
+          "weight": 52.5,
+          "reps": 10,
+          "rpe": 9
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "band_row",
+          "weight": 0,
+          "reps": 14,
+          "rpe": 7
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "band_row",
+          "weight": 0,
+          "reps": 13,
+          "rpe": 7.5
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "band_row",
+          "weight": 0,
+          "reps": 12,
+          "rpe": 8
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "band_fly",
+          "weight": 0,
+          "reps": 15,
+          "rpe": 7.5
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "band_fly",
+          "weight": 0,
+          "reps": 14,
+          "rpe": 8
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "band_fly",
+          "weight": 0,
+          "reps": 13,
+          "rpe": 8.5
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "db_shoulder_press",
+          "weight": 0,
+          "reps": 12,
+          "rpe": 8
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "db_shoulder_press",
+          "weight": 0,
+          "reps": 11,
+          "rpe": 8.5
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "db_shoulder_press",
+          "weight": 0,
+          "reps": 10,
+          "rpe": 9
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "lateral_raise",
+          "weight": 0,
+          "reps": 12,
+          "rpe": 7
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "lateral_raise",
+          "weight": 0,
+          "reps": 11,
+          "rpe": 7.5
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "lateral_raise",
+          "weight": 0,
+          "reps": 10,
+          "rpe": 8
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "pallof",
+          "weight": 0,
+          "reps": 12,
+          "rpe": 7.5
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "pallof",
+          "weight": 0,
+          "reps": 11,
+          "rpe": 8
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "pallof",
+          "weight": 0,
+          "reps": 10,
+          "rpe": 8.5
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "bird_dog",
+          "weight": 0,
+          "reps": 15,
+          "rpe": 8
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "bird_dog",
+          "weight": 0,
+          "reps": 14,
+          "rpe": 8.5
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "bird_dog",
+          "weight": 0,
+          "reps": 13,
+          "rpe": 9
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "plank",
+          "weight": 0,
+          "reps": 12,
+          "rpe": 7
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "plank",
+          "weight": 0,
+          "reps": 11,
+          "rpe": 7.5
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "plank",
+          "weight": 0,
+          "reps": 10,
+          "rpe": 8
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "side_plank",
+          "weight": 0,
+          "reps": 12,
+          "rpe": 7.5
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "side_plank",
+          "weight": 0,
+          "reps": 11,
+          "rpe": 8
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "side_plank",
+          "weight": 0,
+          "reps": 10,
+          "rpe": 8.5
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "glute_bridge",
+          "weight": 0,
+          "reps": 15,
+          "rpe": 8
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "glute_bridge",
+          "weight": 0,
+          "reps": 14,
+          "rpe": 8.5
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "glute_bridge",
+          "weight": 0,
+          "reps": 13,
+          "rpe": 9
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "date": "2026-12-15",
+      "type": "football",
+      "focus": "Футбол",
+      "template": "FOOTBALL",
+      "status": "done",
+      "duration_min": 70,
+      "note": "Игра в обычном темпе",
+      "feel_after_football": 4,
+      "hard_after": 0,
+      "replaced": "{}",
+      "sets": [
+        {
+          "set_no": 1,
+          "exercise_code": "mobility",
+          "weight": 0,
+          "reps": 1,
+          "rpe": null
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "football",
+          "weight": 0,
+          "reps": 1,
+          "rpe": null
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "date": "2026-12-16",
+      "type": "gym",
+      "focus": "Зал B · Ноги + кор",
+      "template": "B",
+      "status": "done",
+      "duration_min": 55,
+      "note": "",
+      "feel_after_football": null,
+      "hard_after": 0,
+      "replaced": "{}",
+      "sets": [
+        {
+          "set_no": 1,
+          "exercise_code": "leg_press_limited",
+          "weight": 105,
+          "reps": 12,
+          "rpe": 7
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "leg_press_limited",
+          "weight": 105,
+          "reps": 11,
+          "rpe": 7.5
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "leg_press_limited",
+          "weight": 105,
+          "reps": 10,
+          "rpe": 8
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "leg_ext",
+          "weight": 25.5,
+          "reps": 14,
+          "rpe": 7.5
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "leg_ext",
+          "weight": 25.5,
+          "reps": 13,
+          "rpe": 8
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "leg_ext",
+          "weight": 25.5,
+          "reps": 12,
+          "rpe": 8.5
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "leg_curl",
+          "weight": 0,
+          "reps": 12,
+          "rpe": 8
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "leg_curl",
+          "weight": 0,
+          "reps": 11,
+          "rpe": 8.5
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "leg_curl",
+          "weight": 0,
+          "reps": 10,
+          "rpe": 9
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "glute_bridge_band",
+          "weight": 0,
+          "reps": 12,
+          "rpe": 7
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "glute_bridge_band",
+          "weight": 0,
+          "reps": 11,
+          "rpe": 7.5
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "glute_bridge_band",
+          "weight": 0,
+          "reps": 10,
+          "rpe": 8
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "hip_abduction_band",
+          "weight": 0,
+          "reps": 12,
+          "rpe": 7.5
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "hip_abduction_band",
+          "weight": 0,
+          "reps": 11,
+          "rpe": 8
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "hip_abduction_band",
+          "weight": 0,
+          "reps": 10,
+          "rpe": 8.5
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "lat_pulldown",
+          "weight": 52.5,
+          "reps": 12,
+          "rpe": 8
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "lat_pulldown",
+          "weight": 52.5,
+          "reps": 11,
+          "rpe": 8.5
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "lat_pulldown",
+          "weight": 52.5,
+          "reps": 10,
+          "rpe": 9
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "db_press",
+          "weight": 27.5,
+          "reps": 10,
+          "rpe": 7
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "db_press",
+          "weight": 27.5,
+          "reps": 9,
+          "rpe": 7.5
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "db_press",
+          "weight": 27.5,
+          "reps": 8,
+          "rpe": 8
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "bench_dips",
+          "weight": 0,
+          "reps": 15,
+          "rpe": 7.5
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "bench_dips",
+          "weight": 0,
+          "reps": 14,
+          "rpe": 8
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "bench_dips",
+          "weight": 0,
+          "reps": 13,
+          "rpe": 8.5
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "pallof",
+          "weight": 0,
+          "reps": 12,
+          "rpe": 8
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "pallof",
+          "weight": 0,
+          "reps": 11,
+          "rpe": 8.5
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "pallof",
+          "weight": 0,
+          "reps": 10,
+          "rpe": 9
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "plank",
+          "weight": 0,
+          "reps": 12,
+          "rpe": 7
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "plank",
+          "weight": 0,
+          "reps": 11,
+          "rpe": 7.5
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "plank",
+          "weight": 0,
+          "reps": 10,
+          "rpe": 8
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "bird_dog",
+          "weight": 0,
+          "reps": 15,
+          "rpe": 7.5
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "bird_dog",
+          "weight": 0,
+          "reps": 14,
+          "rpe": 8
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "bird_dog",
+          "weight": 0,
+          "reps": 13,
+          "rpe": 8.5
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "side_plank",
+          "weight": 0,
+          "reps": 12,
+          "rpe": 8
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "side_plank",
+          "weight": 0,
+          "reps": 11,
+          "rpe": 8.5
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "side_plank",
+          "weight": 0,
+          "reps": 10,
+          "rpe": 9
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "date": "2026-12-19",
+      "type": "football",
+      "focus": "Футбол",
+      "template": "FOOTBALL",
+      "status": "done",
+      "duration_min": 70,
+      "note": "Игра в обычном темпе",
+      "feel_after_football": 4,
+      "hard_after": 0,
+      "replaced": "{}",
+      "sets": [
+        {
+          "set_no": 1,
+          "exercise_code": "mobility",
+          "weight": 0,
+          "reps": 1,
+          "rpe": null
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "football",
+          "weight": 0,
+          "reps": 1,
+          "rpe": null
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "date": "2026-12-21",
+      "type": "gym",
+      "focus": "Зал C · Всё тело",
+      "template": "C",
+      "status": "done",
+      "duration_min": 55,
+      "note": "",
+      "feel_after_football": null,
+      "hard_after": 0,
+      "replaced": "{}",
+      "sets": [
+        {
+          "set_no": 1,
+          "exercise_code": "leg_press_limited",
+          "weight": 110,
+          "reps": 12,
+          "rpe": 7
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "leg_press_limited",
+          "weight": 110,
+          "reps": 11,
+          "rpe": 7.5
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "leg_press_limited",
+          "weight": 110,
+          "reps": 10,
+          "rpe": 8
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "leg_ext",
+          "weight": 24,
+          "reps": 14,
+          "rpe": 7.5
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "leg_ext",
+          "weight": 24,
+          "reps": 13,
+          "rpe": 8
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "leg_ext",
+          "weight": 24,
+          "reps": 12,
+          "rpe": 8.5
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "leg_curl",
+          "weight": 0,
+          "reps": 12,
+          "rpe": 8
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "leg_curl",
+          "weight": 0,
+          "reps": 11,
+          "rpe": 8.5
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "leg_curl",
+          "weight": 0,
+          "reps": 10,
+          "rpe": 9
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "glute_bridge_band",
+          "weight": 0,
+          "reps": 12,
+          "rpe": 7
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "glute_bridge_band",
+          "weight": 0,
+          "reps": 11,
+          "rpe": 7.5
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "glute_bridge_band",
+          "weight": 0,
+          "reps": 10,
+          "rpe": 8
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "hip_abduction_band",
+          "weight": 0,
+          "reps": 12,
+          "rpe": 7.5
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "hip_abduction_band",
+          "weight": 0,
+          "reps": 11,
+          "rpe": 8
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "hip_abduction_band",
+          "weight": 0,
+          "reps": 10,
+          "rpe": 8.5
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "db_press",
+          "weight": 30,
+          "reps": 10,
+          "rpe": 8
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "db_press",
+          "weight": 30,
+          "reps": 9,
+          "rpe": 8.5
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "db_press",
+          "weight": 30,
+          "reps": 8,
+          "rpe": 9
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "lat_pulldown",
+          "weight": 55,
+          "reps": 12,
+          "rpe": 7
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "lat_pulldown",
+          "weight": 55,
+          "reps": 11,
+          "rpe": 7.5
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "lat_pulldown",
+          "weight": 55,
+          "reps": 10,
+          "rpe": 8
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "band_row",
+          "weight": 0,
+          "reps": 14,
+          "rpe": 7.5
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "band_row",
+          "weight": 0,
+          "reps": 13,
+          "rpe": 8
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "band_row",
+          "weight": 0,
+          "reps": 12,
+          "rpe": 8.5
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "lateral_raise",
+          "weight": 0,
+          "reps": 12,
+          "rpe": 8
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "lateral_raise",
+          "weight": 0,
+          "reps": 11,
+          "rpe": 8.5
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "lateral_raise",
+          "weight": 0,
+          "reps": 10,
+          "rpe": 9
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "bird_dog",
+          "weight": 0,
+          "reps": 16,
+          "rpe": 7
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "bird_dog",
+          "weight": 0,
+          "reps": 15,
+          "rpe": 7.5
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "bird_dog",
+          "weight": 0,
+          "reps": 14,
+          "rpe": 8
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "plank",
+          "weight": 0,
+          "reps": 12,
+          "rpe": 7.5
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "plank",
+          "weight": 0,
+          "reps": 11,
+          "rpe": 8
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "plank",
+          "weight": 0,
+          "reps": 10,
+          "rpe": 8.5
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "pallof",
+          "weight": 0,
+          "reps": 12,
+          "rpe": 8
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "pallof",
+          "weight": 0,
+          "reps": 11,
+          "rpe": 8.5
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "pallof",
+          "weight": 0,
+          "reps": 10,
+          "rpe": 9
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "date": "2026-12-22",
+      "type": "football",
+      "focus": "Футбол",
+      "template": "FOOTBALL",
+      "status": "done",
+      "duration_min": 70,
+      "note": "Игра в обычном темпе",
+      "feel_after_football": 4,
+      "hard_after": 0,
+      "replaced": "{}",
+      "sets": [
+        {
+          "set_no": 1,
+          "exercise_code": "mobility",
+          "weight": 0,
+          "reps": 1,
+          "rpe": null
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "football",
+          "weight": 0,
+          "reps": 1,
+          "rpe": null
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "date": "2026-12-23",
+      "type": "gym",
+      "focus": "Зал A · Верх тела + кор",
+      "template": "A",
+      "status": "done",
+      "duration_min": 55,
+      "note": "",
+      "feel_after_football": null,
+      "hard_after": 0,
+      "replaced": "{}",
+      "sets": [
+        {
+          "set_no": 1,
+          "exercise_code": "db_press",
+          "weight": 30,
+          "reps": 10,
+          "rpe": 7
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "db_press",
+          "weight": 30,
+          "reps": 9,
+          "rpe": 7.5
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "db_press",
+          "weight": 30,
+          "reps": 8,
+          "rpe": 8
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "bench_dips",
+          "weight": 0,
+          "reps": 16,
+          "rpe": 7.5
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "bench_dips",
+          "weight": 0,
+          "reps": 15,
+          "rpe": 8
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "bench_dips",
+          "weight": 0,
+          "reps": 14,
+          "rpe": 8.5
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "lat_pulldown",
+          "weight": 55,
+          "reps": 12,
+          "rpe": 8
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "lat_pulldown",
+          "weight": 55,
+          "reps": 11,
+          "rpe": 8.5
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "lat_pulldown",
+          "weight": 55,
+          "reps": 10,
+          "rpe": 9
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "band_row",
+          "weight": 0,
+          "reps": 14,
+          "rpe": 7
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "band_row",
+          "weight": 0,
+          "reps": 13,
+          "rpe": 7.5
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "band_row",
+          "weight": 0,
+          "reps": 12,
+          "rpe": 8
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "band_fly",
+          "weight": 0,
+          "reps": 16,
+          "rpe": 7.5
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "band_fly",
+          "weight": 0,
+          "reps": 15,
+          "rpe": 8
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "band_fly",
+          "weight": 0,
+          "reps": 14,
+          "rpe": 8.5
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "db_shoulder_press",
+          "weight": 0,
+          "reps": 12,
+          "rpe": 8
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "db_shoulder_press",
+          "weight": 0,
+          "reps": 11,
+          "rpe": 8.5
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "db_shoulder_press",
+          "weight": 0,
+          "reps": 10,
+          "rpe": 9
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "lateral_raise",
+          "weight": 0,
+          "reps": 12,
+          "rpe": 7
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "lateral_raise",
+          "weight": 0,
+          "reps": 11,
+          "rpe": 7.5
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "lateral_raise",
+          "weight": 0,
+          "reps": 10,
+          "rpe": 8
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "pallof",
+          "weight": 0,
+          "reps": 12,
+          "rpe": 7.5
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "pallof",
+          "weight": 0,
+          "reps": 11,
+          "rpe": 8
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "pallof",
+          "weight": 0,
+          "reps": 10,
+          "rpe": 8.5
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "bird_dog",
+          "weight": 0,
+          "reps": 16,
+          "rpe": 8
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "bird_dog",
+          "weight": 0,
+          "reps": 15,
+          "rpe": 8.5
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "bird_dog",
+          "weight": 0,
+          "reps": 14,
+          "rpe": 9
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "plank",
+          "weight": 0,
+          "reps": 12,
+          "rpe": 7
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "plank",
+          "weight": 0,
+          "reps": 11,
+          "rpe": 7.5
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "plank",
+          "weight": 0,
+          "reps": 10,
+          "rpe": 8
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "side_plank",
+          "weight": 0,
+          "reps": 12,
+          "rpe": 7.5
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "side_plank",
+          "weight": 0,
+          "reps": 11,
+          "rpe": 8
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "side_plank",
+          "weight": 0,
+          "reps": 10,
+          "rpe": 8.5
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "glute_bridge",
+          "weight": 0,
+          "reps": 16,
+          "rpe": 8
+        },
+        {
+          "set_no": 2,
+          "exercise_code": "glute_bridge",
+          "weight": 0,
+          "reps": 15,
+          "rpe": 8.5
+        },
+        {
+          "set_no": 3,
+          "exercise_code": "glute_bridge",
+          "weight": 0,
+          "reps": 14,
+          "rpe": 9
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "date": "2026-12-26",
+      "type": "football",
+      "focus": "Футбол",
+      "template": "FOOTBALL",
+      "status": "done",
+      "duration_min": 70,
+      "note": "Вторая половина тяжело, пах тянуло",
+      "feel_after_football": 8,
+      "hard_after": 1,
+      "replaced": "{}",
+      "sets": [
+        {
+          "set_no": 1,
+          "exercise_code": "mobility",
+          "weight": 0,
+          "reps": 1,
+          "rpe": null
+        },
+        {
+          "set_no": 1,
+          "exercise_code": "football",
+          "weight": 0,
+          "reps": 1,
+          "rpe": null
+        }
+      ]
+    }
+  ],
+  "symptoms": [
+    {
+      "date": "2026-11-23",
+      "workout_id": 1,
+      "phase": "before",
+      "knees": 3,
+      "groin": null,
+      "back": 2,
+      "swelling": 3,
+      "swelling_time": "утро",
+      "allergy_note": "",
+      "note": ""
+    },
+    {
+      "date": "2026-11-23",
+      "workout_id": 1,
+      "phase": "after",
+      "knees": 4,
+      "groin": null,
+      "back": 2,
+      "swelling": 3,
+      "swelling_time": "вечер",
+      "allergy_note": "",
+      "note": ""
+    },
+    {
+      "date": "2026-11-25",
+      "workout_id": 2,
+      "phase": "before",
+      "knees": 3,
+      "groin": null,
+      "back": 2,
+      "swelling": 3,
+      "swelling_time": "утро",
+      "allergy_note": "",
+      "note": ""
+    },
+    {
+      "date": "2026-11-25",
+      "workout_id": 2,
+      "phase": "after",
+      "knees": 4,
+      "groin": null,
+      "back": 2,
+      "swelling": 3,
+      "swelling_time": "вечер",
+      "allergy_note": "",
+      "note": ""
+    },
+    {
+      "date": "2026-11-30",
+      "workout_id": 3,
+      "phase": "before",
+      "knees": 3,
+      "groin": null,
+      "back": 2,
+      "swelling": 3,
+      "swelling_time": "утро",
+      "allergy_note": "",
+      "note": ""
+    },
+    {
+      "date": "2026-11-30",
+      "workout_id": 3,
+      "phase": "after",
+      "knees": 4,
+      "groin": null,
+      "back": 2,
+      "swelling": 3,
+      "swelling_time": "вечер",
+      "allergy_note": "",
+      "note": ""
+    },
+    {
+      "date": "2026-12-01",
+      "workout_id": 4,
+      "phase": "before",
+      "knees": 2,
+      "groin": 4,
+      "back": null,
+      "swelling": null,
+      "swelling_time": "",
+      "allergy_note": "",
+      "note": ""
+    },
+    {
+      "date": "2026-12-01",
+      "workout_id": 4,
+      "phase": "during",
+      "knees": null,
+      "groin": 5,
+      "back": null,
+      "swelling": null,
+      "swelling_time": "",
+      "allergy_note": "",
+      "note": ""
+    },
+    {
+      "date": "2026-12-01",
+      "workout_id": 4,
+      "phase": "after",
+      "knees": 3,
+      "groin": 6,
+      "back": null,
+      "swelling": 4,
+      "swelling_time": "вечер",
+      "allergy_note": "после улицы чихал, слезились глаза (пыльца)",
+      "note": ""
+    },
+    {
+      "date": "2026-12-02",
+      "workout_id": 5,
+      "phase": "before",
+      "knees": 3,
+      "groin": null,
+      "back": 2,
+      "swelling": 3,
+      "swelling_time": "утро",
+      "allergy_note": "",
+      "note": ""
+    },
+    {
+      "date": "2026-12-02",
+      "workout_id": 5,
+      "phase": "after",
+      "knees": 4,
+      "groin": null,
+      "back": 2,
+      "swelling": 3,
+      "swelling_time": "вечер",
+      "allergy_note": "",
+      "note": ""
+    },
+    {
+      "date": "2026-12-05",
+      "workout_id": 6,
+      "phase": "before",
+      "knees": 2,
+      "groin": 4,
+      "back": null,
+      "swelling": null,
+      "swelling_time": "",
+      "allergy_note": "",
+      "note": ""
+    },
+    {
+      "date": "2026-12-05",
+      "workout_id": 6,
+      "phase": "during",
+      "knees": null,
+      "groin": 5,
+      "back": null,
+      "swelling": null,
+      "swelling_time": "",
+      "allergy_note": "",
+      "note": ""
+    },
+    {
+      "date": "2026-12-05",
+      "workout_id": 6,
+      "phase": "after",
+      "knees": 3,
+      "groin": 6,
+      "back": null,
+      "swelling": 4,
+      "swelling_time": "вечер",
+      "allergy_note": "после улицы чихал, слезились глаза (пыльца)",
+      "note": ""
+    },
+    {
+      "date": "2026-12-07",
+      "workout_id": 7,
+      "phase": "before",
+      "knees": 2,
+      "groin": null,
+      "back": 2,
+      "swelling": 3,
+      "swelling_time": "утро",
+      "allergy_note": "",
+      "note": ""
+    },
+    {
+      "date": "2026-12-07",
+      "workout_id": 7,
+      "phase": "after",
+      "knees": 3,
+      "groin": null,
+      "back": 2,
+      "swelling": 3,
+      "swelling_time": "вечер",
+      "allergy_note": "",
+      "note": ""
+    },
+    {
+      "date": "2026-12-08",
+      "workout_id": 8,
+      "phase": "before",
+      "knees": 2,
+      "groin": 3,
+      "back": null,
+      "swelling": null,
+      "swelling_time": "",
+      "allergy_note": "",
+      "note": ""
+    },
+    {
+      "date": "2026-12-08",
+      "workout_id": 8,
+      "phase": "during",
+      "knees": null,
+      "groin": 4,
+      "back": null,
+      "swelling": null,
+      "swelling_time": "",
+      "allergy_note": "",
+      "note": ""
+    },
+    {
+      "date": "2026-12-08",
+      "workout_id": 8,
+      "phase": "after",
+      "knees": 3,
+      "groin": 5,
+      "back": null,
+      "swelling": 4,
+      "swelling_time": "вечер",
+      "allergy_note": "после улицы чихал, слезились глаза (пыльца)",
+      "note": ""
+    },
+    {
+      "date": "2026-12-09",
+      "workout_id": 9,
+      "phase": "before",
+      "knees": 2,
+      "groin": null,
+      "back": 2,
+      "swelling": 3,
+      "swelling_time": "утро",
+      "allergy_note": "",
+      "note": ""
+    },
+    {
+      "date": "2026-12-09",
+      "workout_id": 9,
+      "phase": "after",
+      "knees": 3,
+      "groin": null,
+      "back": 2,
+      "swelling": 3,
+      "swelling_time": "вечер",
+      "allergy_note": "",
+      "note": ""
+    },
+    {
+      "date": "2026-12-12",
+      "workout_id": 10,
+      "phase": "before",
+      "knees": 2,
+      "groin": 3,
+      "back": null,
+      "swelling": null,
+      "swelling_time": "",
+      "allergy_note": "",
+      "note": ""
+    },
+    {
+      "date": "2026-12-12",
+      "workout_id": 10,
+      "phase": "during",
+      "knees": null,
+      "groin": 4,
+      "back": null,
+      "swelling": null,
+      "swelling_time": "",
+      "allergy_note": "",
+      "note": ""
+    },
+    {
+      "date": "2026-12-12",
+      "workout_id": 10,
+      "phase": "after",
+      "knees": 3,
+      "groin": 5,
+      "back": null,
+      "swelling": 4,
+      "swelling_time": "вечер",
+      "allergy_note": "после улицы чихал, слезились глаза (пыльца)",
+      "note": ""
+    },
+    {
+      "date": "2026-12-14",
+      "workout_id": 11,
+      "phase": "before",
+      "knees": 2,
+      "groin": null,
+      "back": 2,
+      "swelling": 3,
+      "swelling_time": "утро",
+      "allergy_note": "",
+      "note": ""
+    },
+    {
+      "date": "2026-12-14",
+      "workout_id": 11,
+      "phase": "after",
+      "knees": 3,
+      "groin": null,
+      "back": 2,
+      "swelling": 3,
+      "swelling_time": "вечер",
+      "allergy_note": "",
+      "note": ""
+    },
+    {
+      "date": "2026-12-15",
+      "workout_id": 12,
+      "phase": "before",
+      "knees": 2,
+      "groin": 2,
+      "back": null,
+      "swelling": null,
+      "swelling_time": "",
+      "allergy_note": "",
+      "note": ""
+    },
+    {
+      "date": "2026-12-15",
+      "workout_id": 12,
+      "phase": "during",
+      "knees": null,
+      "groin": 3,
+      "back": null,
+      "swelling": null,
+      "swelling_time": "",
+      "allergy_note": "",
+      "note": ""
+    },
+    {
+      "date": "2026-12-15",
+      "workout_id": 12,
+      "phase": "after",
+      "knees": 3,
+      "groin": 4,
+      "back": null,
+      "swelling": 4,
+      "swelling_time": "вечер",
+      "allergy_note": "после улицы чихал, слезились глаза (пыльца)",
+      "note": ""
+    },
+    {
+      "date": "2026-12-16",
+      "workout_id": 13,
+      "phase": "before",
+      "knees": 2,
+      "groin": null,
+      "back": 2,
+      "swelling": 3,
+      "swelling_time": "утро",
+      "allergy_note": "",
+      "note": ""
+    },
+    {
+      "date": "2026-12-16",
+      "workout_id": 13,
+      "phase": "after",
+      "knees": 3,
+      "groin": null,
+      "back": 2,
+      "swelling": 3,
+      "swelling_time": "вечер",
+      "allergy_note": "",
+      "note": ""
+    },
+    {
+      "date": "2026-12-19",
+      "workout_id": 14,
+      "phase": "before",
+      "knees": 2,
+      "groin": 2,
+      "back": null,
+      "swelling": null,
+      "swelling_time": "",
+      "allergy_note": "",
+      "note": ""
+    },
+    {
+      "date": "2026-12-19",
+      "workout_id": 14,
+      "phase": "during",
+      "knees": null,
+      "groin": 3,
+      "back": null,
+      "swelling": null,
+      "swelling_time": "",
+      "allergy_note": "",
+      "note": ""
+    },
+    {
+      "date": "2026-12-19",
+      "workout_id": 14,
+      "phase": "after",
+      "knees": 3,
+      "groin": 4,
+      "back": null,
+      "swelling": 4,
+      "swelling_time": "вечер",
+      "allergy_note": "после улицы чихал, слезились глаза (пыльца)",
+      "note": ""
+    },
+    {
+      "date": "2026-12-21",
+      "workout_id": 15,
+      "phase": "before",
+      "knees": 1,
+      "groin": null,
+      "back": 2,
+      "swelling": 3,
+      "swelling_time": "утро",
+      "allergy_note": "",
+      "note": ""
+    },
+    {
+      "date": "2026-12-21",
+      "workout_id": 15,
+      "phase": "after",
+      "knees": 2,
+      "groin": null,
+      "back": 2,
+      "swelling": 3,
+      "swelling_time": "вечер",
+      "allergy_note": "",
+      "note": ""
+    },
+    {
+      "date": "2026-12-22",
+      "workout_id": 16,
+      "phase": "before",
+      "knees": 2,
+      "groin": 2,
+      "back": null,
+      "swelling": null,
+      "swelling_time": "",
+      "allergy_note": "",
+      "note": ""
+    },
+    {
+      "date": "2026-12-22",
+      "workout_id": 16,
+      "phase": "during",
+      "knees": null,
+      "groin": 2,
+      "back": null,
+      "swelling": null,
+      "swelling_time": "",
+      "allergy_note": "",
+      "note": ""
+    },
+    {
+      "date": "2026-12-22",
+      "workout_id": 16,
+      "phase": "after",
+      "knees": 3,
+      "groin": 3,
+      "back": null,
+      "swelling": 4,
+      "swelling_time": "вечер",
+      "allergy_note": "после улицы чихал, слезились глаза (пыльца)",
+      "note": ""
+    },
+    {
+      "date": "2026-12-23",
+      "workout_id": 17,
+      "phase": "before",
+      "knees": 1,
+      "groin": null,
+      "back": 2,
+      "swelling": 3,
+      "swelling_time": "утро",
+      "allergy_note": "",
+      "note": ""
+    },
+    {
+      "date": "2026-12-23",
+      "workout_id": 17,
+      "phase": "after",
+      "knees": 2,
+      "groin": null,
+      "back": 2,
+      "swelling": 3,
+      "swelling_time": "вечер",
+      "allergy_note": "",
+      "note": ""
+    },
+    {
+      "date": "2026-12-26",
+      "workout_id": 18,
+      "phase": "before",
+      "knees": 2,
+      "groin": 5,
+      "back": null,
+      "swelling": null,
+      "swelling_time": "",
+      "allergy_note": "",
+      "note": ""
+    },
+    {
+      "date": "2026-12-26",
+      "workout_id": 18,
+      "phase": "during",
+      "knees": null,
+      "groin": 6,
+      "back": null,
+      "swelling": null,
+      "swelling_time": "",
+      "allergy_note": "",
+      "note": ""
+    },
+    {
+      "date": "2026-12-26",
+      "workout_id": 18,
+      "phase": "after",
+      "knees": 3,
+      "groin": 7,
+      "back": null,
+      "swelling": 4,
+      "swelling_time": "вечер",
+      "allergy_note": "после улицы чихал, слезились глаза (пыльца)",
+      "note": ""
+    }
+  ],
+  "notes": [
+    {
+      "date": "2026-12-26",
+      "workout_id": null,
+      "text": "Спина спокойна, отёчность к вечеру меньше, чем в начале месяца."
+    }
+  ],
+  "nutrition": [
+    {
+      "date": "2026-11-23",
+      "water_ml": 1800,
+      "protein_g": 110,
+      "salt_level": "высокая",
+      "wellbeing": 7,
+      "allergy_note": "",
+      "note": ""
+    },
+    {
+      "date": "2026-11-25",
+      "water_ml": 2000,
+      "protein_g": 130,
+      "salt_level": "средняя",
+      "wellbeing": 7,
+      "allergy_note": "",
+      "note": ""
+    },
+    {
+      "date": "2026-11-27",
+      "water_ml": 2200,
+      "protein_g": 110,
+      "salt_level": "средняя",
+      "wellbeing": 7,
+      "allergy_note": "",
+      "note": ""
+    },
+    {
+      "date": "2026-11-29",
+      "water_ml": 1900,
+      "protein_g": 130,
+      "salt_level": "высокая",
+      "wellbeing": 7,
+      "allergy_note": "",
+      "note": ""
+    },
+    {
+      "date": "2026-12-03",
+      "water_ml": 1800,
+      "protein_g": 130,
+      "salt_level": "средняя",
+      "wellbeing": 7,
+      "allergy_note": "",
+      "note": ""
+    },
+    {
+      "date": "2026-12-07",
+      "water_ml": 2200,
+      "protein_g": 130,
+      "salt_level": "средняя",
+      "wellbeing": 7,
+      "allergy_note": "",
+      "note": ""
+    },
+    {
+      "date": "2026-12-09",
+      "water_ml": 1900,
+      "protein_g": 110,
+      "salt_level": "средняя",
+      "wellbeing": 7,
+      "allergy_note": "",
+      "note": ""
+    },
+    {
+      "date": "2026-12-11",
+      "water_ml": 2100,
+      "protein_g": 130,
+      "salt_level": "высокая",
+      "wellbeing": 7,
+      "allergy_note": "",
+      "note": ""
+    },
+    {
+      "date": "2026-12-13",
+      "water_ml": 1800,
+      "protein_g": 110,
+      "salt_level": "средняя",
+      "wellbeing": 7,
+      "allergy_note": "",
+      "note": ""
+    },
+    {
+      "date": "2026-12-17",
+      "water_ml": 2200,
+      "protein_g": 110,
+      "salt_level": "высокая",
+      "wellbeing": 7,
+      "allergy_note": "",
+      "note": ""
+    },
+    {
+      "date": "2026-12-21",
+      "water_ml": 2100,
+      "protein_g": 110,
+      "salt_level": "средняя",
+      "wellbeing": 7,
+      "allergy_note": "",
+      "note": ""
+    },
+    {
+      "date": "2026-12-23",
+      "water_ml": 1800,
+      "protein_g": 130,
+      "salt_level": "высокая",
+      "wellbeing": 7,
+      "allergy_note": "",
+      "note": ""
+    },
+    {
+      "date": "2026-12-25",
+      "water_ml": 2000,
+      "protein_g": 110,
+      "salt_level": "средняя",
+      "wellbeing": 7,
+      "allergy_note": "",
+      "note": ""
+    }
+  ]
+}
