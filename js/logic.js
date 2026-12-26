@@ -77,6 +77,16 @@
   function planWeek(opts) {
     var mode = opts.mode === 'B' ? 'B' : 'A';
     var start = weekStart(opts.weekStart);
+    // ручной режим: неделя пустая, дни заполняет только сам пользователь
+    if (opts.manual) {
+      var manualDays = [];
+      for (var mi = 0; mi < 7; mi++) {
+        var mdate = addDays(start, mi), mdow = dowISO(mdate);
+        manualDays.push({ date: mdate, dow: mdow, dowName: DOW_RU[mdow - 1], kind: '', title: '', template: null, reason: '' });
+      }
+      applyDayOverrides(manualDays, opts.overrides);
+      return manualDays;
+    }
     var footballDays = (opts.footballDays || []).map(Number);
     var hardNext = {};
     (opts.hardAfterDates || []).forEach(function (d) { hardNext[addDays(d, 1)] = true; });
