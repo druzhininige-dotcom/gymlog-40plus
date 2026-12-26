@@ -188,8 +188,32 @@ check('приложение: предупреждение «к врачу» в �
 check('приложение: режим A и B в коде', "'A'" in logic_js and "'B'" in logic_js and 'planWeek' in logic_js)
 check('приложение: экраны онбординг/главная/тренировка/дневник/прогресс/питание/настройки',
       all(s in app_js for s in ['screenOnboarding', 'screenHome', 'screenWorkout', 'screenDiary', 'screenProgress', 'screenNutrition', 'screenSettings']))
-check('приложение: SQLite-схема с 8 таблицами',
-      all(t in open(os.path.join(APP, 'js/db.js'), encoding='utf-8').read() for t in ['users', 'workouts', 'exercises', 'sets', 'symptoms', 'notes', 'nutrition']))
+db_js = open(os.path.join(APP, 'js/db.js'), encoding='utf-8').read()
+check('приложение: SQLite-схема с 9 таблицами, включая week_plans',
+      all(t in db_js for t in ['users', 'workouts', 'exercises', 'sets', 'symptoms', 'notes', 'nutrition', 'week_plans']))
+
+# --- 10. Гибкий график: 3 зала в одну неделю, 2 в следующую — независимый пересчёт
+def monday(iso):
+    d = date.fromisoformat(iso)
+    return d.fromordinal(d.toordinal() - d.weekday()).isoformat()
+
+gym_weeks = {}
+for w in ex.get('workouts', []):
+    if w.get('type') == 'gym':
+        k = monday(w['date'])
+        gym_weeks[k] = gym_weeks.get(k, 0) + 1
+wp = ex.get('week_plans') or []
+check('гибкий график: в экспорте есть настройки недель week_plans', len(wp) >= 2, wp)
+check('гибкий график: в истории есть недели и с 3, и с 2 залами (пересчёт по датам)',
+      3 in gym_weeks.values() and 2 in gym_weeks.values(), gym_weeks)
+check('гибкий график: настроенные недели совпадают с фактическими тренировками',
+      all(gym_weeks.get(r['week_start']) == r['gym_count'] for r in wp) if wp else False,
+      [(r['week_start'], r['gym_count'], gym_weeks.get(r['week_start'])) for r in wp])
+check('гибкий график: выбор недели хранится отдельно и не переписывает тренировки (19 тренировок, 412 подходов)',
+      len(ex.get('workouts', [])) == 19 and sum(len(w.get('sets') or []) for w in ex.get('workouts', [])) == 412,
+      (len(ex.get('workouts', [])), sum(len(w.get('sets') or []) for w in ex.get('workouts', []))))
+check('приложение: переключатель частоты зала есть на главной и в настройках',
+      'weekgym' in app_js and 'Зал на этой неделе' in app_js and 'Тренировок в зале на неделе' in app_js)
 
 print('\nИТОГ: ok=%d, fail=%d' % (len(oks), len(fails)))
 if fails:

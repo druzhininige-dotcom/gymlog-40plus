@@ -1,5 +1,5 @@
 /* GymLog 40+ — офлайн-кэш (приложение работает без сети: HTML/CSS/JS/sql.js лежат в кэше) */
-var CACHE = 'gymlog40plus-v1';
+var CACHE = 'gymlog40plus-v2';
 var FILES = [
   './', 'index.html', 'styles.css', 'manifest.webmanifest',
   'js/exercises.js', 'js/logic.js', 'js/db.js', 'js/app.js',

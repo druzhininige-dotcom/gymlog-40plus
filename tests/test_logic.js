@@ -139,4 +139,54 @@ t('подсказки: вода и белок от веса, аллергия у
   assert(/врач/i.test(h), 'нет оговорки про врача');
 });
 
+console.log('6. Гибкий график: 3 зала в одну неделю, 2 в следующую');
+t('режим A по умолчанию: 2 зала и 2 футбола', () => {
+  const p = L.planWeek({ weekStart: '2026-12-28', mode: 'A', footballDays: [2, 6], hardAfterDates: [] });
+  assert.strictEqual(p.filter(d => d.kind === 'gym').length, 2);
+  assert.strictEqual(p.filter(d => d.kind === 'football').length, 2);
+});
+t('переключатель на 3 зала: три зала, футбол на месте, зал не в дни футбола', () => {
+  const p = L.planWeek({ weekStart: '2026-12-28', mode: 'A', footballDays: [2, 6], hardAfterDates: [], gymCount: 3 });
+  const gyms = p.filter(d => d.kind === 'gym');
+  const fbs = p.filter(d => d.kind === 'football');
+  assert.strictEqual(gyms.length, 3);
+  assert.strictEqual(fbs.length, 2);
+  fbs.forEach(f => gyms.forEach(g => assert.notStrictEqual(g.date, f.date, 'зал в день футбола ' + f.date)));
+  console.log('     залы: ' + gyms.map(g => g.dowName).join(', '));
+});
+t('переключатель на 1 и 4 зала работает', () => {
+  assert.strictEqual(L.planWeek({ weekStart: '2026-12-28', mode: 'A', footballDays: [2, 6], hardAfterDates: [], gymCount: 1 }).filter(d => d.kind === 'gym').length, 1);
+  assert.strictEqual(L.planWeek({ weekStart: '2026-12-28', mode: 'A', footballDays: [2, 6], hardAfterDates: [], gymCount: 4 }).filter(d => d.kind === 'gym').length, 4);
+});
+t('режим B + gymCount 2: два зала, футбола нет', () => {
+  const p = L.planWeek({ weekStart: '2026-12-28', mode: 'B', footballDays: [], hardAfterDates: [], gymCount: 2 });
+  assert.strictEqual(p.filter(d => d.kind === 'gym').length, 2);
+  assert.strictEqual(p.filter(d => d.kind === 'football').length, 0);
+});
+t('выбор переносится на следующие недели, пока не изменён', () => {
+  const plans = [{ week_start: '2026-12-28', gym_count: 3 }];
+  assert.strictEqual(L.weekGymCountFrom(plans, '2026-12-28', 2), 3);
+  assert.strictEqual(L.weekGymCountFrom(plans, '2027-01-04', 2), 3, 'следующая неделя наследует 3');
+  assert.strictEqual(L.weekGymCountFrom(plans, '2026-12-21', 2), 2, 'до выбора — значение режима');
+  const plans2 = plans.concat([{ week_start: '2027-01-04', gym_count: 2 }]);
+  assert.strictEqual(L.weekGymCountFrom(plans2, '2027-01-04', 2), 2);
+  assert.strictEqual(L.weekGymCountFrom(plans2, '2027-01-11', 2), 2, 'дальше снова 2');
+  assert.strictEqual(L.weekGymCountFrom(plans2, '2027-01-18', 3), 2, 'выбор 2 переносится и в режиме B');
+  assert.strictEqual(L.weekGymCountFrom([], '2027-01-04', 3), 3, 'без записей — значение режима');
+});
+t('демо-история: есть недели с 3 и с 2 залами, они совпадают с week_plans', () => {
+  const demo = L.buildDemoData('2026-12-26');
+  const cnt = {};
+  demo.workouts.filter(w => w.type === 'gym').forEach(w => {
+    const k = L.weekStart(w.date); cnt[k] = (cnt[k] || 0) + 1;
+  });
+  const vals = Object.values(cnt);
+  assert(vals.includes(3), 'нет недели с 3 залами: ' + JSON.stringify(cnt));
+  assert(vals.includes(2), 'нет недели с 2 залами');
+  demo.week_plans.forEach(r => {
+    assert(cnt[r.week_start] === r.gym_count, 'план ' + r.week_start + '=' + r.gym_count + ', а в истории ' + cnt[r.week_start]);
+  });
+  console.log('     залов по неделям: ' + JSON.stringify(cnt));
+});
+
 console.log('\nOK: ' + passed + ' проверок пройдено');

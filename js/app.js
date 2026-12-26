@@ -50,7 +50,11 @@
     var today = L.iso(new Date());
     var ws = L.weekStart(today), we = L.addDays(ws, 6);
     var hard = await DB.hardAfterDates();
-    var plan = L.planWeek({ weekStart: ws, mode: P.mode, footballDays: P.football_days || [], hardAfterDates: hard });
+    var defGym = L.defaultGymCount(P.mode);
+    var gymCount = DB.weekGymCount(ws, defGym);
+    var plan = L.planWeek({ weekStart: ws, mode: P.mode, footballDays: P.football_days || [], hardAfterDates: hard, gymCount: gymCount });
+    var gymPlanN = plan.filter(function (d) { return d.kind === 'gym'; }).length;
+    var fbPlanN = plan.filter(function (d) { return d.kind === 'football'; }).length;
     var wks = await DB.workoutsInRange(ws, we);
     var byDate = {};
     wks.forEach(function (w) { if (!byDate[w.date]) byDate[w.date] = w; });
@@ -93,7 +97,12 @@
       '<header class="top"><div><div class="muted small">Привет, ' + esc(P.name || 'друг') + '</div><h1>Неделя ' + L.fmtDate(ws) + ' – ' + L.fmtDate(we) + '</h1></div>' +
       '<span class="badge">Режим ' + esc(P.mode) + '</span></header>' +
       '<div class="weekstrip">' + strip + '</div>' +
-      '<div class="card stat-line"><div><b>' + doneCount + '</b><span>сделано</span></div><div><b>' + plannedCount + '</b><span>в плане</span></div><div><b>' + (P.mode === 'A' ? '2+2' : '3') + '</b><span>' + (P.mode === 'A' ? 'зал + футбол' : 'зала в неделю') + '</span></div></div>' +
+      '<div class="card flex-plan">' +
+      '<div class="flex-head"><b id="wk_gym_title">Зал на этой неделе: ' + gymCount + '</b><span class="muted small">' + (gymCount === defGym ? 'как в режиме ' + esc(P.mode) : 'режим ' + esc(P.mode) + ' → ' + defGym + ', стоит ' + gymCount) + '</span></div>' +
+      '<div class="chips">' + [1, 2, 3, 4].map(function (n) { return '<button class="chip' + (n === gymCount ? ' on' : '') + '" data-act="weekgym" data-n="' + n + '">' + n + '</button>'; }).join('') +
+      '<button class="chip' + (gymCount === defGym ? ' on' : '') + '" data-act="weekgym" data-n="' + defGym + '">как в режиме</button></div>' +
+      '<p class="muted small">Меняйте хоть каждую неделю: 3 зала на одной, 2 на следующей. История, рекорды и отчёт остаются, перестраивается только план — этой и следующих недель.</p></div>' +
+      '<div class="card stat-line"><div><b>' + doneCount + '</b><span>сделано</span></div><div><b>' + plannedCount + '</b><span>в плане</span></div><div><b>' + (fbPlanN ? gymPlanN + '+' + fbPlanN : gymPlanN) + '</b><span>' + (fbPlanN ? 'зал + футбол' : 'зала в неделю') + '</span></div></div>' +
       '<div class="warn">При усилении боли или отёчности прекратите упражнение и обратитесь к врачу.</div>' +
       '<div class="daylist">' + cards + '</div>' +
       '</div>';
@@ -317,6 +326,9 @@
   // ================= НАСТРОЙКИ =================
   async function screenSettings() {
     var days = [1, 2, 3, 4, 5, 6, 7];
+    var sWs = L.weekStart(L.iso(new Date()));
+    var sDef = L.defaultGymCount(P.mode);
+    var sGym = DB.weekGymCount(sWs, sDef);
     return '<div class="wrap">' +
       '<header class="top"><div><h1>Настройки</h1></div></header>' +
       '<div class="card"><h2>Профиль</h2>' +
@@ -332,6 +344,11 @@
       '<label class="check"><input type="checkbox" id="s_hard"' + (P.hard_after_football ? ' checked' : '') + '> Зал не ставить на день футбола и на следующий день после «тяжело»</label>' +
       '</div>' +
       '<button class="btn btn-primary" data-act="saveProfile">Сохранить настройки</button></div>' +
+      '<div class="card"><h2>Тренировок в зале на неделе</h2>' +
+      '<div class="muted small" id="s_gym_now">Сейчас ' + sGym + ' · режим ' + esc(P.mode) + ' → ' + sDef + '</div>' +
+      '<div class="chips">' + [1, 2, 3, 4].map(function (n) { return '<button type="button" class="chip' + (n === sGym ? ' on' : '') + '" data-act="weekgym" data-n="' + n + '">' + n + '</button>'; }).join('') +
+      '<button type="button" class="chip' + (sGym === sDef ? ' on' : '') + '" data-act="weekgym" data-n="' + sDef + '">как в режиме</button></div>' +
+      '<p class="muted small">Можно 3 зала в одну неделю и 2 в следующую — меняйте когда угодно, выбор переносится на следующие недели. История тренировок, рекорды и месячный отчёт не теряются и не пересчитываются.</p></div>' +
       '<div class="card"><h2>Данные</h2>' +
       '<div class="row2"><button class="btn btn-ghost" data-act="exportJson">Экспорт JSON</button><button class="btn btn-ghost" data-act="exportCsv">Экспорт CSV</button></div>' +
       '<label class="btn btn-ghost upload">Импорт JSON<input type="file" id="import_file" accept=".json" class="hidden"></label>' +
@@ -366,6 +383,13 @@
         if (fb) fb.classList.toggle('hidden', t.dataset.mode !== 'A');
       }
       else if (act === 'chip' || act === 'schip') { t.classList.toggle('on'); }
+      else if (act === 'weekgym') {
+        var wsG = L.weekStart(L.iso(new Date()));
+        await DB.setWeekGyms(wsG, Number(t.dataset.n));
+        var nowG = DB.weekGymCount(wsG, L.defaultGymCount(P.mode));
+        toast('Зал на этой неделе: ' + nowG + '. История сохранена.');
+        render();
+      }
       else if (act === 'ob_save') {
         var mode = document.querySelector('.mode.on') && document.querySelector('.mode.on').dataset.mode || 'A';
         var fdays = [].slice.call(document.querySelectorAll('#ob_days .chip.on')).map(function (c) { return Number(c.dataset.dow); });
@@ -461,7 +485,7 @@
         await DB.saveProfile({
           name: document.getElementById('s_name').value.trim(), age: num(document.getElementById('s_age').value), weight_kg: num(document.getElementById('s_weight').value),
           height_cm: P.height_cm, sex: P.sex, allergies: document.getElementById('s_allergies').value.trim(), restrictions: document.getElementById('s_restrictions').value.trim(),
-          mode: sm, football_days: sm === 'A' ? sd : [], hard_after_football: document.getElementById('s_hard').checked
+          mode: sm, football_days: sm === 'A' ? sd : (P.football_days || []), hard_after_football: document.getElementById('s_hard').checked
         });
         P = await DB.getProfile(); toast('Настройки сохранены'); render();
       }

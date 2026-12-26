@@ -120,3 +120,8 @@ summary { font-size: 13px; color: var(--accent); cursor: pointer; }
 .toast.on { opacity: 1; transform: translateX(-50%); }
 .fatal { padding: 24px; text-align: center; }
 @media (min-width: 600px) { .wrap { padding-top: 20px; } }
+
+/* гибкий график: сколько залов в неделю */
+.flex-plan .flex-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.flex-plan .chips{margin-bottom:6px}
+.flex-plan p{margin:0}

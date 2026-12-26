@@ -12,6 +12,7 @@
     "CREATE TABLE IF NOT EXISTS symptoms (id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER DEFAULT 1, date TEXT, workout_id INTEGER, phase TEXT, knees INTEGER, groin INTEGER, back INTEGER, swelling INTEGER, swelling_time TEXT, allergy_note TEXT, note TEXT);",
     "CREATE TABLE IF NOT EXISTS notes (id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER DEFAULT 1, date TEXT, workout_id INTEGER, text TEXT);",
     "CREATE TABLE IF NOT EXISTS nutrition (id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER DEFAULT 1, date TEXT, water_ml INTEGER, protein_g INTEGER, salt_level TEXT, wellbeing INTEGER, allergy_note TEXT, note TEXT);",
+    "CREATE TABLE IF NOT EXISTS week_plans (week_start TEXT PRIMARY KEY, gym_count INTEGER, updated_at TEXT);",
     "CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT);",
     "CREATE INDEX IF NOT EXISTS idx_sets_workout ON sets(workout_id);",
     "CREATE INDEX IF NOT EXISTS idx_workouts_date ON workouts(date);",
@@ -196,11 +197,28 @@
   function listNutrition(limit) { return all('SELECT * FROM nutrition ORDER BY date DESC, id DESC' + (limit ? ' LIMIT ' + Number(limit) : '')); }
   async function deleteNutrition(id) { await run('DELETE FROM nutrition WHERE id=?', [id]); }
 
+  // ---------- гибкий график: сколько тренировок в зале на неделе ----------
+  // week_plans: одна строка на неделю (week_start = понедельник). Нет строки — берётся
+  // последняя выбранная ранее, а если её нет — значение режима (A: 2, B: 3).
+  // История тренировок, рекорды и отчёт от этой настройки не зависят и не меняются.
+  function listWeekPlans() { return all('SELECT week_start, gym_count FROM week_plans ORDER BY week_start'); }
+  async function setWeekGyms(weekStartIso, n) {
+    await run('INSERT INTO week_plans (week_start, gym_count, updated_at) VALUES (?,?,?) ON CONFLICT(week_start) DO UPDATE SET gym_count=excluded.gym_count, updated_at=excluded.updated_at',
+      [weekStartIso, Math.max(1, Math.min(6, Math.round(Number(n)))), nowIso()]);
+    await persist();
+  }
+  function weekGymCount(weekStartIso, defaultCount) {
+    var rows = listWeekPlans();
+    if (root.GymLogic && root.GymLogic.weekGymCountFrom) return root.GymLogic.weekGymCountFrom(rows, weekStartIso, defaultCount);
+    return defaultCount;
+  }
+
   // ---------- экспорт / импорт ----------
   function exportData() {
     var p = one('SELECT * FROM users ORDER BY id LIMIT 1') || {};
     var out = {
-      app: 'GymLog 40+', version: '1.0', exported_at: nowIso(),
+      app: 'GymLog 40+', version: '1.1', exported_at: nowIso(),
+      week_plans: listWeekPlans(),
       profile: {
         name: p.name || '', age: p.age || null, weight_kg: p.weight_kg || null, height_cm: p.height_cm || null, sex: p.sex || 'м',
         allergies: p.allergies || '', restrictions: p.restrictions || '', mode: p.mode || 'A',
@@ -210,7 +228,8 @@
       workouts: [],
       symptoms: all("SELECT date, workout_id, phase, knees, groin, back, swelling, swelling_time, allergy_note, note FROM symptoms ORDER BY date, id"),
       notes: all('SELECT date, workout_id, text FROM notes ORDER BY date, id'),
-      nutrition: all('SELECT date, water_ml, protein_g, salt_level, wellbeing, allergy_note, note FROM nutrition ORDER BY date, id')
+      nutrition: all('SELECT date, water_ml, protein_g, salt_level, wellbeing, allergy_note, note FROM nutrition ORDER BY date, id'),
+      week_plans: listWeekPlans()
     };
     var ws = all('SELECT * FROM workouts ORDER BY date, id');
     out.workouts = ws.map(function (w) {
@@ -221,7 +240,7 @@
   }
 
   async function wipe() {
-    ['sets', 'symptoms', 'notes', 'nutrition', 'workouts', 'users'].forEach(function (t) { db.run('DELETE FROM ' + t); });
+    ['sets', 'symptoms', 'notes', 'nutrition', 'week_plans', 'workouts', 'users'].forEach(function (t) { db.run('DELETE FROM ' + t); });
     await persist();
   }
 
@@ -259,6 +278,11 @@
       db.run('INSERT INTO nutrition (user_id, date, water_ml, protein_g, salt_level, wellbeing, allergy_note, note) VALUES (1,?,?,?,?,?,?,?)',
         [nu.date, nu.water_ml == null ? null : nu.water_ml, nu.protein_g == null ? null : nu.protein_g, nu.salt_level || '', nu.wellbeing == null ? null : nu.wellbeing, nu.allergy_note || '', nu.note || '']);
     }
+    for (var wp = 0; wp < (data.week_plans || []).length; wp++) {
+      var wpr = data.week_plans[wp];
+      if (!wpr || !wpr.week_start) continue;
+      db.run('INSERT INTO week_plans (week_start, gym_count, updated_at) VALUES (?,?,?)', [wpr.week_start, Math.max(1, Math.min(6, Math.round(Number(wpr.gym_count) || 2))), nowIso()]);
+    }
     await persist();
     return true;
   }
@@ -271,6 +295,7 @@
     addSet: addSet, deleteSet: deleteSet, exerciseHistory: exerciseHistory, lastSetOfCode: lastSetOfCode,
     saveSymptom: saveSymptom, listSymptoms: listSymptoms, symptomsOfWorkout: symptomsOfWorkout,
     addNote: addNote, listNotes: listNotes, saveNutrition: saveNutrition, listNutrition: listNutrition, deleteNutrition: deleteNutrition,
+    listWeekPlans: listWeekPlans, setWeekGyms: setWeekGyms, weekGymCount: weekGymCount,
     exportData: exportData, importData: importData, wipe: wipe,
     _raw: function (sql, params) { return all(sql, params); }
   };

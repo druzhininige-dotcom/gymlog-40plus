@@ -34,6 +34,26 @@
   // opts: { weekStart: 'YYYY-MM-DD' (понедельник), mode: 'A'|'B', footballDays: [1..7],
   //         hardAfterDates: ['YYYY-MM-DD' ...] — даты футбола, после которых отмечено «тяжело» }
   // Правило: зал НЕ ставится на день футбола и на следующий день после футбола с «тяжело».
+  // сколько залов в неделю по умолчанию: режим A — 2, режим B — 3
+  function defaultGymCount(mode) { return mode === 'B' ? 3 : 2; }
+
+  // сколько залов в конкретной неделе: явная настройка этой недели, иначе последняя
+  // выбранная ранее (переносится на следующие недели), иначе режим.
+  // plans: [{ week_start: 'YYYY-MM-DD', gym_count: N }, ...]
+  function weekGymCountFrom(plans, weekStartIso, defaultCount) {
+    var ws = weekStart(weekStartIso);
+    var exact = null, prev = null;
+    (plans || []).forEach(function (r) {
+      if (!r || !r.week_start) return;
+      var k = weekStart(r.week_start);
+      if (k === ws) exact = Number(r.gym_count);
+      else if (k < ws && (!prev || k > prev.k)) prev = { k: k, n: Number(r.gym_count) };
+    });
+    var n = exact != null ? exact : (prev ? prev.n : defaultCount);
+    if (isNaN(n) || n == null) n = defaultCount;
+    return Math.max(1, Math.min(6, Math.round(n)));
+  }
+
   function planWeek(opts) {
     var mode = opts.mode === 'B' ? 'B' : 'A';
     var start = weekStart(opts.weekStart);
@@ -55,7 +75,10 @@
       if (d.kind === 'rest' && blocked[d.date]) d.reason = blocked[d.date] === 'футбол' ? 'день футбола — зал не ставим' : 'тяжело после футбола — день без зала';
     });
 
-    var need = mode === 'A' ? 2 : 3;
+    var need = defaultGymCount(mode);
+    if (opts.gymCount != null && opts.gymCount !== '' && !isNaN(Number(opts.gymCount))) {
+      need = Math.max(1, Math.min(6, Math.round(Number(opts.gymCount))));
+    }
     var prefOrder = mode === 'A' ? [1, 3, 5, 2, 4, 6, 7] : [1, 3, 5, 2, 4, 6, 7]; // Пн/Ср/Пт, затем остальные
     var candidates = days.filter(function (d) { return !blocked[d.date]; });
     candidates.sort(function (a, b) { return prefOrder.indexOf(a.dow) - prefOrder.indexOf(b.dow); });
@@ -271,6 +294,8 @@
       }
       // зал: Пн и Ср — дни недели, свободные от футбола (Вт/Сб) и от правила «день после тяжёлого футбола»
       var isGym = (dow === 1 || dow === 3); // Пн и Ср — те же дни, что ставит planWeek для футбола Вт/Сб
+      // вторая неделя демо — «плотная»: 3 зала (добавляется пятница), чтобы в истории были недели и с 3, и с 2 залами
+      if (dow === 5 && week === 1) isGym = true;
       if (isGym) {
         var tpl = GYM_ORDER[gymIdx % 3]; gymIdx++;
         wid++;
@@ -304,7 +329,11 @@
       }
     }
     notes.push({ date: today, workout_id: null, text: 'Спина спокойна, отёчность к вечеру меньше, чем в начале месяца.' });
-    return { app: 'GymLog 40+', version: '1.0', exported_at: new Date().toISOString(), profile: profile, exercises: EXERCISES_PLAIN(), workouts: workouts, symptoms: symptoms, notes: notes, nutrition: nutrition };
+    // гибкий график: вторая неделя — 3 зала, третья — снова 2 (история при этом не переписывается)
+    var weekPlans = [];
+    if (lastWeek >= 1) weekPlans.push({ week_start: addDays(start, 7), gym_count: 3 });
+    if (lastWeek >= 2) weekPlans.push({ week_start: addDays(start, 14), gym_count: 2 });
+    return { app: 'GymLog 40+', version: '1.1', exported_at: new Date().toISOString(), profile: profile, exercises: EXERCISES_PLAIN(), workouts: workouts, symptoms: symptoms, notes: notes, nutrition: nutrition, week_plans: weekPlans };
   }
 
   function EXERCISES_PLAIN() {
@@ -336,7 +365,7 @@
   var api = {
     MONTHS_RU: MONTHS_RU, DOW_RU: DOW_RU, TEMPLATES: TEMPLATES, GYM_ORDER: GYM_ORDER,
     iso: iso, parseISO: parseISO, addDays: addDays, dowISO: dowISO, weekStart: weekStart, fmtDate: fmtDate, monthStart: monthStart, monthEnd: monthEnd,
-    templateItems: templateItems, templateTitle: templateTitle, planWeek: planWeek, gymTemplateByIndex: gymTemplateByIndex,
+    templateItems: templateItems, templateTitle: templateTitle, planWeek: planWeek, defaultGymCount: defaultGymCount, weekGymCountFrom: weekGymCountFrom, gymTemplateByIndex: gymTemplateByIndex,
     e1rm: e1rm, buildReport: buildReport, recommendations: recommendations, nutritionHints: nutritionHints, buildDemoData: buildDemoData, EXERCISES_PLAIN: EXERCISES_PLAIN, buildCsv: buildCsv
   };
   root.GymLogic = api;
